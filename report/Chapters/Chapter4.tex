@@ -1,6 +1,6 @@
 \section{Overview}
 
-This chapter evaluates MEVRES in two ways. We first assess the protocol qualitatively against a list of criteria derived from the MEV problem. We then report results from a prototype implementation and a market simulation that compares MEVRES with an unprotected DEX, whose attacker strength we vary, and with an encrypted mempool that does not redistribute MEV, over 1{,}000 independent runs; studies two design parameters; and models a sequencer-based design whose sequencer may be compromised. Finally, we implement the on-chain part of MEVRES as a Solidity contract and benchmark it with Hyperledger Caliper (Section~\ref{sec:onchain}).
+This chapter evaluates MEVRES in two ways. We first assess the protocol qualitatively against a list of criteria derived from the MEV problem. We then report results from a prototype implementation and a market simulation that compares MEVRES with an unprotected DEX, whose attacker strength we vary, and with an encrypted mempool that does not redistribute MEV, over 1{,}000 independent runs; studies two design parameters; and models a sequencer-based design whose sequencer may be compromised. Finally, we implement the on-chain part of MEVRES as a Solidity contract and benchmark it with Hyperledger Caliper~\cite{caliper}, measuring gas, throughput, CPU utilization and latency, and we time the off-chain cryptography (Section~\ref{sec:onchain}). Section~\ref{sec:summary} brings the results together.
 
 \section{Criteria for Evaluation}
 
@@ -31,7 +31,39 @@ The existing approaches were assessed against these criteria in Chapter~\ref{ch:
 
 \paragraph{MEV distribution.} Step 5 pays $\alpha\cdot p_j$ to the user and $(1-\alpha)\cdot p_j$ to liquidity providers inside the bundle, and the payment for the rebalancing opportunity goes to liquidity providers.
 
-\paragraph{Execution speed.} A trade settles in the block in which it is included, as on an ordinary AMM, so there is no batch window to wait for. The protocol does add work inside the block: a bidding phase and one round of threshold decryption, and each block can complete only once $t+1$ nodes have responded. Section~\ref{sec:onchain} measures the gas this work costs; the delay it adds on a public network was not measured and is discussed as a limitation in Chapter~\ref{ch:conclude}.
+\paragraph{Execution speed.} MEVRES is slower than an ordinary AMM trade. A trade passes through three dependent phases (commitment, bidding, and decryption with settlement), each needing its own block, and settlement can complete only once $t+1$ nodes have responded. With Ethereum-like 12-second blocks, a MEVRES trade takes about 30 seconds from submission to settlement, against about 6 seconds for an unprotected swap (Section~\ref{sec:latency}). The phases of successive epochs can overlap, so the delay does not reduce throughput, but it is a real cost to users. The cryptography adds well under a millisecond per trade (Section~\ref{sec:offchain}).
+
+\section{Experimental Environment}
+\label{sec:environment}
+
+All experiments ran on one machine. Table~\ref{tab:environment} lists the hardware and software. Absolute throughput and CPU figures depend on this machine; gas does not, and is the same on any EVM chain.
+
+\begin{table}[h]
+\centering
+\caption{Experimental Environment}
+\label{tab:environment}
+\begin{tabular}{|L{4.6cm}|L{8.0cm}|}
+\hline
+\textbf{Component} & \textbf{Version or value} \\
+\hline
+Processor & Intel Xeon, 2.1 GHz, 4 virtual cores \\
+\hline
+Memory & 15 GB \\
+\hline
+Operating system & Linux (64-bit) \\
+\hline
+Runtime & Node.js 22 \\
+\hline
+Benchmark framework & Hyperledger Caliper 0.6.0 with its Ethereum connector (web3.js 1.2.6) \\
+\hline
+Blockchain node & Hardhat Network 2.22~\cite{hardhat}, Shanghai rules, 30 million gas per block \\
+\hline
+Smart-contract compiler & Solidity 0.8.28, optimizer on (200 runs) \\
+\hline
+Market simulation & The prototype's JavaScript model (Appendix~\ref{app:prototype}), seeded \\
+\hline
+\end{tabular}
+\end{table}
 
 \section{Simulation Setup}
 \label{sec:sim-setup}
@@ -109,6 +141,40 @@ With $\sigma=1$ the unprotected baseline is a worst-case attacker: every profita
     \item \textbf{Value split.} The share of auctioned MEV that goes to users, to LPs and to winning arbitrageurs. An arbitrageur's profit is valued at its own belief, following Equation~\ref{eq:value}.
 \end{itemize}
 
+\subsection{Simulation Constraints}
+\label{sec:constraints}
+
+The simulation is a model, and its results hold only under its assumptions. Table~\ref{tab:constraints} lists each constraint and the direction in which it moves the results. Most of them favour MEVRES, which is why the results are best read as an upper bound on its benefit.
+
+\begin{table}[h]
+\centering
+\caption{Simulation Constraints and Their Effect on the Results}
+\label{tab:constraints}
+\begin{tabular}{|L{3.4cm}|L{5.0cm}|L{4.2cm}|}
+\hline
+\textbf{Constraint} & \textbf{What the model assumes} & \textbf{Effect on the results} \\
+\hline
+Market & One two-asset constant product pool; no liquidity added or removed & Other curves and multi-pool routing untested \\
+\hline
+Prices & External price follows a log-normal random walk (0.12\% per block) & Volatility and pool depth were not varied \\
+\hline
+Users & Noise traders with random direction, log-normal size and slippage uniform in 0.3--1.5\% & Users do not adapt their slippage to MEVRES \\
+\hline
+Attacker & A searcher sandwiches a share $\sigma$ of profitable trades to the limit & $\sigma=1$ is a worst case; varied in Table~\ref{tab:sim-sweep} \\
+\hline
+Arbitrageurs & Report truthfully; beliefs are noisy (0.15\%) around the true price & Collusion, bid shading and the winner's curse are not modelled \\
+\hline
+Unwinding & The winner unwinds the user's trade at the external price, at no cost & Favours MEVRES over encryption alone \\
+\hline
+Threshold nodes & Always online and honest up to $t$ of $n$ & Liveness failures and penalties not modelled \\
+\hline
+Blocks & No gas fees for MEVRES transactions in the market model & Gas is measured separately (Section~\ref{sec:gas-cost}) \\
+\hline
+Block producer & Includes every transaction; does not censor bids & Bid censorship is not modelled \\
+\hline
+\end{tabular}
+\end{table}
+
 \section{Simulation Results}
 \label{sec:sim-results}
 
@@ -140,6 +206,8 @@ For the same trade the prototype confirmed that the recomputed hash equals the c
 \subsection{Market Simulation}
 
 Figure~\ref{fig:sim-cumulative} shows one representative run. The cumulative cost paid by users grows about four times more slowly under MEVRES. LPs lose money on the unprotected pool, where arbitrage losses exceed fee income, and earn a steady profit under MEVRES.
+
+Both panels share the horizontal axis, which counts blocks. In panel (a) each line adds up, block by block, how much users have lost against the fair value of their trades; a steeper line means a higher cost per trade, and the sudden steps are single large trades. In panel (b) each line adds up the LPs' fees, minus what arbitrageurs take when they move a stale pool back to the market price, plus any auction payments. On the unprotected pool this line drifts below zero, with sharp drops in blocks where the market price moved a lot; under MEVRES it rises steadily because those arbitrage opportunities are auctioned and paid back to LPs.
 
 \begin{figure}[h]
 \centering
@@ -180,6 +248,8 @@ The average user cost falls from 164.2 bps to 35.9 bps, a reduction of about 78\
 \label{fig:sim-distribution}
 \end{figure}
 
+Figure~\ref{fig:sim-distribution} is a histogram: each bar counts how many of the 1{,}000 runs had an average user cost in that range. The MEVRES runs (blue) form a narrow spike near 36 bps, while the unprotected runs (orange) spread from about 150 to 190 bps. The gap between the two groups means that no run, however unlucky, made MEVRES worse than the unprotected pool, and the narrow spike means its cost depends little on the particular sequence of trades.
+
 On the unprotected pool, searchers keep all extracted value. Under MEVRES the auctioned value is split on average as 78.2\% to users, 13.5\% to LPs and 8.4\% to winning arbitrageurs. These shares vary by less than one percentage point across runs.
 
 \subsection{Weaker Attackers and an Encryption-Only Ablation}
@@ -206,6 +276,15 @@ The worst-case attacker overstates the benefit of MEVRES, and the comparison wit
 \end{tabular}
 \end{table}
 
+Figure~\ref{fig:sim-sweep} shows the same data as a chart. Each group of bars is one attacker strength. The orange bar shrinks as the attacker targets fewer trades, while the grey (encrypted only) and blue (MEVRES) bars do not change, because no outside attacker can see a trade in either design.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{sim_sweep.pdf}
+\caption{Average user cost for each attacker strength $\sigma$, with the encryption-only ablation (1{,}000 runs per bar).}
+\label{fig:sim-sweep}
+\end{figure}
+
 The reduction in user cost falls from 78\% at $\sigma=1$ to 69\% at $\sigma=0.5$, 60\% at $\sigma=0.2$ and 52\% at $\sigma=0.05$. MEVRES was cheaper for users than the unprotected DEX in every run at every rate, so the main claim survives a much weaker attacker, but the headline figure of Table~\ref{tab:sim-results} is its upper end.
 
 Encryption alone removes outside sandwiches and brings user cost to 70.1 bps. The auction and refund lower it further to 35.9 bps, again in every run. This second gain rests on a modelling assumption that favours MEVRES: the winning arbitrageur unwinds the trade at the external price, at no cost and with no price impact. LP profit on the encrypted-only pool equals that of the unprotected DEX ($-19{,}560$ USDC per run), because a sandwich takes value from the user rather than from the pool. The LPs' gain under MEVRES therefore comes entirely from auctioning the rebalancing opportunity.
@@ -220,6 +299,8 @@ We varied two parameters one at a time, with 300 runs per setting (Figure~\ref{f
 \caption{Average user cost as a function of (a) the number of competing arbitrageurs and (b) the redistribution parameter $\alpha$.}
 \label{fig:sim-sensitivity}
 \end{figure}
+
+In both panels of Figure~\ref{fig:sim-sensitivity} the orange line is the unprotected DEX, which does not depend on either parameter, and the blue line is MEVRES. Panel (a) shows user cost falling as more arbitrageurs compete, quickly at first and then more slowly: the second-highest bid, which sets the refund, approaches the highest as the field grows. Panel (b) shows user cost falling in a straight line as a larger share $\alpha$ of the payment is refunded; the two lines cross near $\alpha=0$, where MEVRES gives users nothing back.
 
 \paragraph{Number of arbitrageurs.} More bidders raise the second-highest bid and therefore the refund (Table~\ref{tab:sim-bidders}). User cost falls from 52.6 bps with two arbitrageurs to 29.3 bps with twelve, and the share kept by arbitrageurs falls from 14.0\% to 7.0\%. Even with two bidders, MEVRES stays far below the unprotected cost of about 164 bps.
 
@@ -310,7 +391,7 @@ The simulation supports the main claims. Users are better off, because the value
 
 The results have limits.
 \begin{itemize}
-    \item They come from a model, not from a testnet deployment. The latency of threshold decryption is not included; gas is measured separately in Section~\ref{sec:onchain}.
+    \item They come from a model, not from a testnet deployment; Table~\ref{tab:constraints} lists its assumptions. Gas, throughput, CPU and latency are measured separately in Section~\ref{sec:onchain}.
     \item The gain over encryption alone assumes that the winning arbitrageur unwinds the trade at the external price at no cost.
     \item Arbitrageur profit is valued at each bidder's own belief. When beliefs are noisy estimates of one true price, the winner tends to be the bidder who overestimated most (the winner's curse), and its realised profit can be lower than its expected profit.
     \item Only the random seed, the number of arbitrageurs, $\alpha$ and $\rho$ were varied. Pool depth, volatility and trade-size distribution were held at the values in Table~\ref{tab:sim-params}.
@@ -338,11 +419,22 @@ Before benchmarking, the contract was checked against the prototype. On-chain, t
 
 \subsection{Benchmark Setup}
 
-Hyperledger Caliper~0.6.0 was used, the last release with an Ethereum connector, against a local Hardhat node. One worker submitted the same plan as Table~\ref{tab:sim-params}: 300 trades, two per epoch, six bidders. Two runs were made: one at a fixed send rate of 50 transactions per second with a block per transaction, and one five times larger at the highest rate the node sustains, with a block every second.
+Hyperledger Caliper is a benchmarking framework for blockchains: it deploys a contract, drives it with a configurable load, and reports success rate, latency, throughput and the resource use of chosen processes. We used Caliper~0.6.0, the last release with an Ethereum connector, against a local Hardhat node (Table~\ref{tab:environment}). One Caliper worker submitted the same plan as Table~\ref{tab:sim-params}: trades with the same size and slippage distribution, two per epoch, six bidders. Each run has five rounds, one per operation, in protocol order. Caliper's process monitor sampled the CPU use of the node and of the Caliper processes once per second.
 
-\subsection{Results}
+Three runs were made, with different block times:
+\begin{itemize}
+    \item \textbf{Automining, fixed 50 transactions per second.} Every transaction is mined in its own block as soon as it arrives (300 trades). This isolates the time and CPU needed to execute each operation.
+    \item \textbf{One-second blocks, maximum rate.} Blocks are mined every second from a pool of pending transactions, and Caliper raises the send rate until throughput stops keeping up (1{,}500 trades).
+    \item \textbf{Twelve-second blocks, 5 transactions per second.} The block time of Ethereum, to measure the latency a user would see (60 trades).
+\end{itemize}
+In all three runs the external price was held fixed, because Caliper executes every settlement before any rebalance and a moving price would leave later epochs facing a stale pool.
 
-All 1{,}950 transactions of the first run and all 9{,}750 of the second succeeded. The second run sustained between 83 and 129 transactions per second for every operation, the plain swap included. On a single machine the node, not the contract, sets throughput, so these figures do not separate MEVRES from the baseline. Gas does, and it is the same on any EVM chain.
+All 12{,}090 transactions across the three runs succeeded: 1{,}950 with automining, 9{,}750 at the maximum rate and 390 with 12-second blocks.
+
+\subsection{Gas Cost}
+\label{sec:gas-cost}
+
+Gas is the unit in which an EVM blockchain charges for computation and storage. It is the most portable measure of cost, because it is the same on every machine and every EVM chain.
 
 \begin{table}[h]
 \centering
@@ -369,6 +461,15 @@ rebalance & 150 & 221{,}354 & per epoch \\
 
 Table~\ref{tab:gas} gives gas per operation. Reports and the rebalance auction are paid once per epoch, so their cost per trade falls as more trades share an epoch. With the default settings a trade costs commit $+$ settle $+$ (6 reports $+$ rebalance)$/2 = 545{,}503$ gas, 10.7 times an unprotected swap. A block of 30 million gas then holds about 55 MEVRES trades against 588 swaps.
 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{gas_breakdown.pdf}
+\caption{Gas for one MEVRES trade, split by operation, against one unprotected swap (6 bidders, 2 trades per epoch).}
+\label{fig:gas-breakdown}
+\end{figure}
+
+Figure~\ref{fig:gas-breakdown} breaks one trade's gas into its parts. Each coloured segment is one operation, and the per-epoch operations are divided by the two trades that share the epoch. The largest part is the price reports (green): six bidders each write a report, and two trades share them. This shows where the cost can be reduced: more trades per epoch, fewer bidders, or cheaper reports, for example by packing each report into one storage slot.
+
 \begin{table}[h]
 \centering
 \caption{Gas per Trade as a Multiple of an Unprotected Swap (one epoch on a fresh contract)}
@@ -392,6 +493,191 @@ Table~\ref{tab:gas} gives gas per operation. Reports and the rebalance auction a
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:gas-scaling} shows how this multiple moves with the number of bidders and the trades per epoch: from 3.7 times with two bidders and 50 trades per epoch to 70 times with 32 bidders and one trade per epoch. Each entry is one epoch on a fresh contract, so it includes first storage writes; that is why six bidders and two trades per epoch read 11.7 times here, against the 10.7 times averaged over the Caliper run.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{gas_scaling.pdf}
+\caption{Gas per trade, as a multiple of an unprotected swap, against the number of trades per epoch, for four numbers of bidders.}
+\label{fig:gas-scaling}
+\end{figure}
+
+Table~\ref{tab:gas-scaling} and Figure~\ref{fig:gas-scaling} show how this multiple moves with the number of bidders and the trades per epoch. In the figure each line is one number of bidders and the horizontal axis is logarithmic. All lines fall steeply from one to ten trades per epoch, as the shared cost of reports and rebalancing is spread over more trades, and then flatten towards the fixed per-trade cost of commit and settle, about 4 times a swap: from 3.7 times with two bidders and 50 trades per epoch to 70 times with 32 bidders and one trade per epoch. Each entry is one epoch on a fresh contract, so it includes first storage writes; that is why six bidders and two trades per epoch read 11.7 times here, against the 10.7 times averaged over the Caliper run.
 
 At 10 gwei and 3{,}000 USD per ETH, the default costs about 16 USD per trade against 1.5 USD for a swap. For the median trade of 20{,}000 USD this is small next to the simulated saving of 128 bps (about 256 USD) against the worst-case attacker, or 34 bps (about 68 USD) against encryption alone. For small trades, the gas can exceed the saving. The comparison combines two separate models and is only indicative.
+
+\subsection{Throughput}
+\label{sec:throughput}
+
+Throughput is the number of transactions the system confirms per second. Table~\ref{tab:caliper-perf} and Figure~\ref{fig:caliper-perf}(a) give the maximum throughput each operation sustained with one-second blocks.
+
+\begin{table}[h]
+\centering
+\caption{Caliper Results: Throughput, Latency and Node CPU at the Maximum Sustained Rate, One-Second Blocks (1{,}500 trades)}
+\label{tab:caliper-perf}
+\begin{tabular}{|L{2.6cm}|C{1.3cm}|C{1.6cm}|C{1.8cm}|C{1.7cm}|C{1.7cm}|C{1.7cm}|}
+\hline
+\textbf{Operation} & \textbf{Txs} & \textbf{Send rate (TPS)} & \textbf{Throughput (TPS)} & \textbf{Avg latency (s)} & \textbf{Max latency (s)} & \textbf{Node CPU avg / max (\%)} \\
+\hline
+swap (baseline) & 1{,}500 & 112.2 & 106.6 & 0.58 & 1.11 & 14.6 / 33.6 \\
+\hline
+commit & 1{,}500 & 120.4 & 111.6 & 0.57 & 1.12 & 14.8 / 30.4 \\
+\hline
+report & 4{,}500 & 120.1 & 119.4 & 0.57 & 1.10 & 18.3 / 28.3 \\
+\hline
+settle & 1{,}500 & 97.9 & 96.4 & 0.75 & 1.53 & 24.6 / 61.4 \\
+\hline
+rebalance & 750 & 130.1 & 105.2 & 1.35 & 2.00 & 41.2 / 95.9 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{caliper_perf.pdf}
+\caption{(a) Maximum sustained throughput of each operation with one-second blocks. (b) Average CPU use of the blockchain node, at a fixed 50 transactions per second (grey) and at the maximum rate (blue).}
+\label{fig:caliper-perf}
+\end{figure}
+
+Every operation, including the baseline swap, sustained between 96 and 119 transactions per second, with no failed transactions. The operations differ little, and the reason is visible in the CPU figures below: the node was never saturated. Throughput in this setup was limited by the single Caliper worker, which sends each transaction and waits for its receipt, rather than by the node or the contract. These numbers therefore show that every MEVRES operation can be processed at the same rate as a plain swap on this machine; they are not the capacity of a public network, where the gas limit per block is the binding constraint (Section~\ref{sec:gas-cost}).
+
+\subsection{CPU Utilization}
+\label{sec:cpu}
+
+CPU utilization is the share of one processor core that a process uses; 100\% is one fully busy core. Figure~\ref{fig:caliper-perf}(b) gives the node's average CPU use for each operation, and Table~\ref{tab:cpu} adds the CPU use of the Caliper processes that generate the load.
+
+\begin{table}[h]
+\centering
+\caption{Average CPU Utilization (\% of one core) by Operation and Block Time}
+\label{tab:cpu}
+\begin{tabular}{|L{2.6cm}|C{2.4cm}|C{2.4cm}|C{2.4cm}|C{2.4cm}|}
+\hline
+\textbf{Operation} & \textbf{Node, automine, 50 TPS} & \textbf{Node, 1 s blocks, max rate} & \textbf{Node, 12 s blocks, 5 TPS} & \textbf{Caliper, 1 s blocks} \\
+\hline
+swap (baseline) & 5.0 & 14.6 & 0.8 & 32.5 \\
+\hline
+commit & 4.8 & 14.8 & 1.2 & 31.0 \\
+\hline
+report & 6.2 & 18.3 & 1.2 & 31.0 \\
+\hline
+settle & 8.0 & 24.6 & 1.4 & 30.6 \\
+\hline
+rebalance & 17.1 & 41.2 & 1.5 & 24.8 \\
+\hline
+\end{tabular}
+\end{table}
+
+At the same send rate of 50 transactions per second, the node's CPU use follows the gas of each operation: commit and report cost about as much CPU as a swap, settle 1.6 times as much, and rebalance 3.4 times, matching its two square roots and its loop over every report. At the maximum rate the node averaged at most 41\% of one core even for rebalancing, while the Caliper processes used about 31\%. The machine has four cores, so neither was close to saturation. With 12-second blocks the node is idle most of the time and averages below 2\%. Running MEVRES therefore does not require more computing power from a node than a plain AMM; its cost is paid in gas.
+
+\subsection{Latency}
+\label{sec:latency}
+
+Latency is the time from sending a transaction until it is confirmed in a block. Table~\ref{tab:latency} and Figure~\ref{fig:latency-blocks} give the average latency of each operation under the three block times.
+
+\begin{table}[h]
+\centering
+\caption{Average Latency (s) by Operation and Block Time}
+\label{tab:latency}
+\begin{tabular}{|L{2.6cm}|C{3.0cm}|C{3.0cm}|C{3.6cm}|}
+\hline
+\textbf{Operation} & \textbf{Automine} & \textbf{1 s blocks} & \textbf{12 s blocks (max)} \\
+\hline
+swap (baseline) & 0.01 & 0.58 & 6.07 (11.91) \\
+\hline
+commit & 0.01 & 0.57 & 6.01 (11.90) \\
+\hline
+report & 0.01 & 0.57 & 6.11 (12.03) \\
+\hline
+settle & 0.01 & 0.75 & 6.19 (12.10) \\
+\hline
+rebalance & 0.03 & 1.35 & 8.51 (12.03) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{latency_blocks.pdf}
+\caption{Average latency of each operation under three block times (logarithmic scale).}
+\label{fig:latency-blocks}
+\end{figure}
+
+Figure~\ref{fig:latency-blocks} uses a logarithmic vertical axis, so each step up is ten times longer. With automining every operation is confirmed in about 10 milliseconds, which is the time the node needs to execute it. With one-second blocks the average is close to half a second, and with 12-second blocks close to 6 seconds: a transaction arriving at a random moment waits on average half a block. Latency is therefore set by the block time, not by the operation; even settlement, the most complex step, adds only about 0.2 seconds with one-second blocks.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{latency_timeline.pdf}
+\caption{Time from submission to settlement of one trade with 12-second blocks: an unprotected swap against a MEVRES trade, whose three phases each need a block. Dotted lines mark block boundaries.}
+\label{fig:latency-timeline}
+\end{figure}
+
+A MEVRES trade, however, is not one transaction but three dependent ones. Figure~\ref{fig:latency-timeline} combines the measured latencies into the time a user waits for one trade. The swap is confirmed in about 6 seconds, half a block on average. The MEVRES trade first waits about 6 seconds for its commitment to be included, then one block for the bidding round, then one more block for decryption and settlement: about 30 seconds in all, five times longer. This is the main practical cost of hiding trades until bidding ends. Pipelining epochs keeps throughput unchanged but cannot shorten the wait for any single trade; shorter bidding windows or a faster chain would.
+
+\subsection{Off-Chain Cryptographic Cost}
+\label{sec:offchain}
+
+The user encrypts each trade and the threshold nodes decrypt it outside the chain. We timed these operations with the prototype's own code, 2{,}000 times each, for committees of 5 to 101 nodes in which any majority can decrypt (Table~\ref{tab:offchain}, Figure~\ref{fig:offchain}).
+
+\begin{table}[h]
+\centering
+\caption{Off-Chain Cryptography: Mean Time per Operation (ms), Prototype Code}
+\label{tab:offchain}
+\begin{tabular}{|L{6.0cm}|C{2.0cm}|C{2.0cm}|C{2.0cm}|}
+\hline
+\textbf{Operation (performed by)} & \textbf{$n=5$} & \textbf{$n=21$} & \textbf{$n=101$} \\
+\hline
+Seal: commit, encrypt, split key (user) & 0.19 & 0.21 & 0.87 \\
+\hline
+Combine $t+1$ key shares (nodes) & 0.003 & 0.02 & 0.47 \\
+\hline
+Decrypt the trade (nodes) & 0.06 & 0.05 & 0.05 \\
+\hline
+Verify the commitment (contract role) & 0.04 & 0.05 & 0.05 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{offchain_crypto.pdf}
+\caption{Mean time of each off-chain cryptographic operation against the size of the threshold committee.}
+\label{fig:offchain}
+\end{figure}
+
+In Figure~\ref{fig:offchain} each line is one operation and the horizontal axis is the committee size on a logarithmic scale. Decryption and verification do not depend on the committee, because they work on the trade, not on the key shares. Sealing and combining grow with the committee, combining roughly with the square of the threshold because each share is weighted by a product over all the others. Even with 101 nodes every operation takes under one millisecond, thousands of times shorter than a block. This measures the prototype's threshold layer, a symmetric key split by Shamir secret sharing; a deployed threshold public-key scheme would cost more per share, but would still be small next to a 12-second block.
+
+\section{Summary of Results}
+\label{sec:summary}
+
+Table~\ref{tab:summary} collects the main results of this chapter.
+
+\begin{table}[h]
+\centering
+\caption{Summary of Results}
+\label{tab:summary}
+\begin{tabular}{|L{3.4cm}|L{5.0cm}|L{4.2cm}|}
+\hline
+\textbf{Question} & \textbf{Result} & \textbf{Evidence} \\
+\hline
+Does MEVRES lower users' cost? & 164 $\rightarrow$ 36 bps against a worst-case attacker; 52\% lower when only 5\% of trades are attacked & Tables~\ref{tab:sim-results}, \ref{tab:sim-sweep} \\
+\hline
+What does the auction add to encryption? & 70 $\rightarrow$ 36 bps, in every run & Table~\ref{tab:sim-sweep} \\
+\hline
+Do LPs benefit? & Loss in 99\% of runs $\rightarrow$ profit in every run & Table~\ref{tab:sim-results} \\
+\hline
+Is it robust to a compromised operator? & Unchanged while at most $t$ of $n$ nodes are corrupt & Table~\ref{tab:sim-rediswap} \\
+\hline
+Does it run on-chain? & 12{,}090 of 12{,}090 Caliper transactions succeeded & Section~\ref{sec:onchain} \\
+\hline
+Gas cost & 10.7$\times$ a swap per trade; about 4$\times$ with 50 trades per epoch & Tables~\ref{tab:gas}, \ref{tab:gas-scaling} \\
+\hline
+Throughput & 96--119 TPS for every operation, like a swap & Table~\ref{tab:caliper-perf} \\
+\hline
+CPU utilization & Node below 42\% of one core; tracks gas & Table~\ref{tab:cpu} \\
+\hline
+Latency & About 30 s per trade with 12 s blocks, against 6 s for a swap & Figure~\ref{fig:latency-timeline} \\
+\hline
+Off-chain cost & Under 1 ms per operation, up to 101 nodes & Table~\ref{tab:offchain} \\
+\hline
+\end{tabular}
+\end{table}
+
+MEVRES delivers a large and robust economic benefit, runs correctly on a blockchain, and needs no more computing power than a plain AMM. It pays for this in two ways: about ten times the gas of a plain swap per trade, which batching can reduce to about four, and about five times the latency, which comes from the extra blocks needed to keep a trade hidden until bidding ends.

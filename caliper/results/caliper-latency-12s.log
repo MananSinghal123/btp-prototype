@@ -1,0 +1,245 @@
+2026.11.30-12:54:17.955[32m info [39m [caliper] [cli-launch-manager] 	Set workspace path: /home/user/manansinghal123/btp-prototype/caliper
+2026.11.30-12:54:17.956[32m info [39m [caliper] [cli-launch-manager] 	Set benchmark configuration path: /home/user/manansinghal123/btp-prototype/caliper/benchmarks/latency-12s.yaml
+2026.11.30-12:54:17.956[32m info [39m [caliper] [cli-launch-manager] 	Set network configuration path: /home/user/manansinghal123/btp-prototype/caliper/networks/hardhat.json
+2026.11.30-12:54:17.956[32m info [39m [caliper] [cli-launch-manager] 	Set SUT type: ethereum
+2026.11.30-12:54:18.145[32m info [39m [caliper] [benchmark-validator] 	No observer specified, will default to `none`
+2026.11.30-12:54:18.145[32m info [39m [caliper] [caliper-engine] 	Starting benchmark flow
+2026.11.30-12:54:18.145[32m info [39m [caliper] [caliper-engine] 	Network configuration attribute "caliper.command.start" is not present, skipping start command
+2026.11.30-12:54:18.181[32m info [39m [caliper] [caliper-engine] 	Executed "init" step in 0.024 seconds
+2026.11.30-12:54:18.182[32m info [39m [caliper] [ethereum-connector] 	Creating contracts...
+2026.11.30-12:54:29.230[32m info [39m [caliper] [ethereum-connector] 	Deployed contract Mevres at 0x8464135c8F25Da09e49BC8782676a84730C318bC
+2026.11.30-12:54:29.231[32m info [39m [caliper] [caliper-engine] 	Executed "install" step in 11.049 seconds
+2026.11.30-12:54:29.233[32m info [39m [caliper] [monitor.js] 	Attempting to create resource monitor of type process
+2026.11.30-12:54:29.234[32m info [39m [caliper] [default-observer] 	Observer interval set to 5000 milliseconds
+2026.11.30-12:54:29.237[32m info [39m [caliper] [round-orchestrator] 	Preparing worker connections
+2026.11.30-12:54:29.238[32m info [39m [caliper] [worker-orchestrator] 	Launching worker 1 of 1
+2026.11.30-12:54:29.244[32m info [39m [caliper] [worker-orchestrator] 	Messenger not configured, entering configure phase...
+2026.11.30-12:54:29.244[32m info [39m [caliper] [worker-orchestrator] 	No existing workers detected, entering worker launch phase...
+2026.11.30-12:54:29.245[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be connected...
+2026.11.30-12:54:29.514[32m info [39m [caliper] [cli-launch-worker] 	Set workspace path: /home/user/manansinghal123/btp-prototype/caliper
+2026.11.30-12:54:29.515[32m info [39m [caliper] [cli-launch-worker] 	Set benchmark configuration path: /home/user/manansinghal123/btp-prototype/caliper/benchmarks/latency-12s.yaml
+2026.11.30-12:54:29.515[32m info [39m [caliper] [cli-launch-worker] 	Set network configuration path: /home/user/manansinghal123/btp-prototype/caliper/networks/hardhat.json
+2026.11.30-12:54:29.515[32m info [39m [caliper] [cli-launch-worker] 	Set SUT type: ethereum
+2026.11.30-12:54:29.719[32m info [39m [caliper] [worker-orchestrator] 	1 workers connected, progressing to worker assignment phase.
+2026.11.30-12:54:29.719[32m info [39m [caliper] [worker-orchestrator] 	Workers currently unassigned, awaiting index assignment...
+2026.11.30-12:54:29.719[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be assigned...
+2026.11.30-12:54:29.745[32m info [39m [caliper] [worker-orchestrator] 	1 workers assigned, progressing to worker initialization phase.
+2026.11.30-12:54:29.745[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be ready...
+2026.11.30-12:54:29.746[32m info [39m [caliper] [worker-message-handler] 	Initializing Worker#0...
+2026.11.30-12:54:29.755[32m info [39m [caliper] [worker-message-handler] 	Worker#0 initialized
+2026.11.30-12:54:29.756[32m info [39m [caliper] [worker-orchestrator] 	1 workers ready, progressing to test preparation phase.
+2026.11.30-12:54:29.756[32m info [39m [caliper] [round-orchestrator] 	Started round 1 (eth12-swap-unprotected)
+2026.11.30-12:54:29.757[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#0
+2026.11.30-12:54:29.803[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 0 is starting...
+2026.11.30-12:54:29.830[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 0 is completed
+2026.11.30-12:54:29.830[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#0
+2026.11.30-12:54:29.831[32m info [39m [caliper] [worker-orchestrator] 	1 workers prepared, progressing to test phase.
+2026.11.30-12:54:29.831[32m info [39m [caliper] [monitor-process] 	Registering node bin/hardhat(sum) within process monitor
+2026.11.30-12:54:29.832[32m info [39m [caliper] [monitor-process] 	Registering node caliper(sum) within process monitor
+2026.11.30-12:54:30.090[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.11.30-12:54:30.090[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.11.30-12:54:30.091[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#0
+2026.11.30-12:54:30.106[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026.11.30-12:54:34.839[32m info [39m [caliper] [default-observer] 	[eth12-swap-unprotected Round 0 Transaction Info] - Submitted: 21 Succ: 0 Fail:0 Unfinished:21
+2026.11.30-12:54:39.832[32m info [39m [caliper] [default-observer] 	[eth12-swap-unprotected Round 0 Transaction Info] - Submitted: 46 Succ: 0 Fail:0 Unfinished:46
+2026.11.30-12:54:44.833[32m info [39m [caliper] [default-observer] 	[eth12-swap-unprotected Round 0 Transaction Info] - Submitted: 60 Succ: 56 Fail:0 Unfinished:4
+2026.11.30-12:54:49.834[32m info [39m [caliper] [default-observer] 	[eth12-swap-unprotected Round 0 Transaction Info] - Submitted: 60 Succ: 56 Fail:0 Unfinished:4
+2026.11.30-12:54:54.245[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#0
+2026.11.30-12:54:59.255[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.11.30-12:54:59.258[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.11.30-12:54:59.261[32m info [39m [caliper] [report-builder] 	
++------------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name                   | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|------------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| eth12-swap-unprotected | 60   | 0    | 5.1             | 11.91           | 0.16            | 6.07            | 2.6              |
++------------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.11.30-12:54:59.263[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.11.30-12:54:59.264[32m info [39m [caliper] [report-builder] 	
++-----------------------+-----------+-----------+-----------------+-----------------+
+| Name                  | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|-----------------------|-----------|-----------|-----------------|-----------------|
+| node bin/hardhat(sum) | 6.12      | 0.79      | -               | -               |
+|-----------------------|-----------|-----------|-----------------|-----------------|
+| node caliper(sum)     | 25.20     | 17.60     | -               | -               |
++-----------------------+-----------+-----------+-----------------+-----------------+
+
+2026.11.30-12:54:59.264[32m info [39m [caliper] [round-orchestrator] 	Finished round 1 (eth12-swap-unprotected) in 23.139 seconds
+2026.11.30-12:54:59.265[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.11.30-12:54:59.266[31m error[39m [caliper] [monitor-process] 	Exception occurred when reading process statistics: TypeError: Cannot read properties of undefined (reading 'mem_usage')
+2026.11.30-12:54:59.365[32m info [39m [caliper] [round-orchestrator] 	Waiting 5 seconds for the next round...
+2026.11.30-12:55:04.368[32m info [39m [caliper] [round-orchestrator] 	Started round 2 (eth12-commit)
+2026.11.30-12:55:04.369[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#1
+2026.11.30-12:55:04.382[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 1 is starting...
+2026.11.30-12:55:04.394[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 1 is completed
+2026.11.30-12:55:04.394[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#1
+2026.11.30-12:55:04.394[32m info [39m [caliper] [worker-orchestrator] 	1 workers prepared, progressing to test phase.
+2026.11.30-12:55:04.395[32m info [39m [caliper] [monitor-process] 	Registering node bin/hardhat(sum) within process monitor
+2026.11.30-12:55:04.395[32m info [39m [caliper] [monitor-process] 	Registering node caliper(sum) within process monitor
+2026.11.30-12:55:04.540[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.11.30-12:55:04.540[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.11.30-12:55:04.542[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#1
+2026.11.30-12:55:04.546[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026.11.30-12:55:09.397[32m info [39m [caliper] [default-observer] 	[eth12-commit Round 1 Transaction Info] - Submitted: 21 Succ: 4 Fail:0 Unfinished:17
+2026.11.30-12:55:14.397[32m info [39m [caliper] [default-observer] 	[eth12-commit Round 1 Transaction Info] - Submitted: 46 Succ: 4 Fail:0 Unfinished:42
+2026.11.30-12:55:18.351[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#1
+2026.11.30-12:55:23.353[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.11.30-12:55:23.354[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.11.30-12:55:23.359[32m info [39m [caliper] [report-builder] 	
++--------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name         | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|--------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| eth12-commit | 60   | 0    | 5.1             | 11.90           | 0.07            | 6.01            | 4.7              |
++--------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.11.30-12:55:23.360[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.11.30-12:55:23.360[32m info [39m [caliper] [report-builder] 	
++-----------------------+-----------+-----------+-----------------+-----------------+
+| Name                  | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|-----------------------|-----------|-----------|-----------------|-----------------|
+| node bin/hardhat(sum) | 7.00      | 1.16      | -               | -               |
+|-----------------------|-----------|-----------|-----------------|-----------------|
+| node caliper(sum)     | 21.57     | 17.03     | -               | -               |
++-----------------------+-----------+-----------+-----------------+-----------------+
+
+2026.11.30-12:55:23.360[32m info [39m [caliper] [round-orchestrator] 	Finished round 2 (eth12-commit) in 12.804 seconds
+2026.11.30-12:55:23.360[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.11.30-12:55:23.461[32m info [39m [caliper] [round-orchestrator] 	Waiting 5 seconds for the next round...
+2026.11.30-12:55:28.463[32m info [39m [caliper] [round-orchestrator] 	Started round 3 (eth12-report)
+2026.11.30-12:55:28.465[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#2
+2026.11.30-12:55:28.469[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 2 is starting...
+2026.11.30-12:55:28.475[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 2 is completed
+2026.11.30-12:55:28.475[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#2
+2026.11.30-12:55:28.476[32m info [39m [caliper] [worker-orchestrator] 	1 workers prepared, progressing to test phase.
+2026.11.30-12:55:28.476[32m info [39m [caliper] [monitor-process] 	Registering node bin/hardhat(sum) within process monitor
+2026.11.30-12:55:28.476[32m info [39m [caliper] [monitor-process] 	Registering node caliper(sum) within process monitor
+2026.11.30-12:55:28.643[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.11.30-12:55:28.643[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.11.30-12:55:28.644[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#2
+2026.11.30-12:55:28.648[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026.11.30-12:55:33.478[32m info [39m [caliper] [default-observer] 	[eth12-report Round 2 Transaction Info] - Submitted: 20 Succ: 3 Fail:0 Unfinished:17
+2026.11.30-12:55:38.479[32m info [39m [caliper] [default-observer] 	[eth12-report Round 2 Transaction Info] - Submitted: 46 Succ: 3 Fail:0 Unfinished:43
+2026.11.30-12:55:43.479[32m info [39m [caliper] [default-observer] 	[eth12-report Round 2 Transaction Info] - Submitted: 71 Succ: 63 Fail:0 Unfinished:8
+2026.11.30-12:55:48.480[32m info [39m [caliper] [default-observer] 	[eth12-report Round 2 Transaction Info] - Submitted: 96 Succ: 63 Fail:0 Unfinished:33
+2026.11.30-12:55:53.482[32m info [39m [caliper] [default-observer] 	[eth12-report Round 2 Transaction Info] - Submitted: 121 Succ: 63 Fail:0 Unfinished:58
+2026.11.30-12:55:58.482[32m info [39m [caliper] [default-observer] 	[eth12-report Round 2 Transaction Info] - Submitted: 146 Succ: 123 Fail:0 Unfinished:23
+2026.11.30-12:56:03.483[32m info [39m [caliper] [default-observer] 	[eth12-report Round 2 Transaction Info] - Submitted: 171 Succ: 123 Fail:0 Unfinished:48
+2026.11.30-12:56:06.358[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#2
+2026.11.30-12:56:11.360[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.11.30-12:56:11.360[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.11.30-12:56:11.362[32m info [39m [caliper] [report-builder] 	
++--------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name         | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|--------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| eth12-report | 180  | 0    | 5.0             | 12.03           | 0.17            | 6.11            | 4.9              |
++--------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.11.30-12:56:11.363[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.11.30-12:56:11.363[32m info [39m [caliper] [report-builder] 	
++-----------------------+-----------+-----------+-----------------+-----------------+
+| Name                  | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|-----------------------|-----------|-----------|-----------------|-----------------|
+| node bin/hardhat(sum) | 6.19      | 1.21      | -               | -               |
+|-----------------------|-----------|-----------|-----------------|-----------------|
+| node caliper(sum)     | 24.51     | 17.53     | -               | -               |
++-----------------------+-----------+-----------+-----------------+-----------------+
+
+2026.11.30-12:56:11.364[32m info [39m [caliper] [round-orchestrator] 	Finished round 3 (eth12-report) in 36.708 seconds
+2026.11.30-12:56:11.364[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.11.30-12:56:11.464[32m info [39m [caliper] [round-orchestrator] 	Waiting 5 seconds for the next round...
+2026.11.30-12:56:16.466[32m info [39m [caliper] [round-orchestrator] 	Started round 4 (eth12-settle)
+2026.11.30-12:56:16.470[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#3
+2026.11.30-12:56:16.474[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 3 is starting...
+2026.11.30-12:56:16.482[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 3 is completed
+2026.11.30-12:56:16.483[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#3
+2026.11.30-12:56:16.483[32m info [39m [caliper] [worker-orchestrator] 	1 workers prepared, progressing to test phase.
+2026.11.30-12:56:16.484[32m info [39m [caliper] [monitor-process] 	Registering node bin/hardhat(sum) within process monitor
+2026.11.30-12:56:16.484[32m info [39m [caliper] [monitor-process] 	Registering node caliper(sum) within process monitor
+2026.11.30-12:56:16.649[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.11.30-12:56:16.649[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.11.30-12:56:16.650[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#3
+2026.11.30-12:56:16.654[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026.11.30-12:56:21.485[32m info [39m [caliper] [default-observer] 	[eth12-settle Round 3 Transaction Info] - Submitted: 21 Succ: 3 Fail:0 Unfinished:18
+2026.11.30-12:56:26.486[32m info [39m [caliper] [default-observer] 	[eth12-settle Round 3 Transaction Info] - Submitted: 46 Succ: 3 Fail:0 Unfinished:43
+2026.11.30-12:56:30.462[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#3
+2026.11.30-12:56:35.463[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.11.30-12:56:35.464[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.11.30-12:56:35.466[32m info [39m [caliper] [report-builder] 	
++--------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name         | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|--------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| eth12-settle | 60   | 0    | 5.1             | 12.10           | 0.17            | 6.19            | 4.7              |
++--------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.11.30-12:56:35.467[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.11.30-12:56:35.467[32m info [39m [caliper] [report-builder] 	
++-----------------------+-----------+-----------+-----------------+-----------------+
+| Name                  | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|-----------------------|-----------|-----------|-----------------|-----------------|
+| node bin/hardhat(sum) | 14.58     | 1.40      | -               | -               |
+|-----------------------|-----------|-----------|-----------------|-----------------|
+| node caliper(sum)     | 20.39     | 17.05     | -               | -               |
++-----------------------+-----------+-----------+-----------------+-----------------+
+
+2026.11.30-12:56:35.467[32m info [39m [caliper] [round-orchestrator] 	Finished round 4 (eth12-settle) in 12.805 seconds
+2026.11.30-12:56:35.467[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.11.30-12:56:35.569[32m info [39m [caliper] [round-orchestrator] 	Waiting 5 seconds for the next round...
+2026.11.30-12:56:40.571[32m info [39m [caliper] [round-orchestrator] 	Started round 5 (eth12-rebalance)
+2026.11.30-12:56:40.573[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#4
+2026.11.30-12:56:40.576[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 4 is starting...
+2026.11.30-12:56:40.584[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 4 is completed
+2026.11.30-12:56:40.584[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#4
+2026.11.30-12:56:40.584[32m info [39m [caliper] [worker-orchestrator] 	1 workers prepared, progressing to test phase.
+2026.11.30-12:56:40.585[32m info [39m [caliper] [monitor-process] 	Registering node bin/hardhat(sum) within process monitor
+2026.11.30-12:56:40.585[32m info [39m [caliper] [monitor-process] 	Registering node caliper(sum) within process monitor
+2026.11.30-12:56:40.803[32m info [39m [caliper] [monitor-process] 	Starting process monitor with update interval 1000 ms
+2026.11.30-12:56:40.803[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.11.30-12:56:40.804[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#4
+2026.11.30-12:56:40.807[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026.11.30-12:56:45.586[32m info [39m [caliper] [default-observer] 	[eth12-rebalance Round 4 Transaction Info] - Submitted: 21 Succ: 3 Fail:0 Unfinished:18
+2026.11.30-12:56:50.587[32m info [39m [caliper] [default-observer] 	[eth12-rebalance Round 4 Transaction Info] - Submitted: 30 Succ: 3 Fail:0 Unfinished:27
+2026.11.30-12:56:54.530[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#4
+2026.11.30-12:56:59.533[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.11.30-12:56:59.534[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.11.30-12:56:59.536[32m info [39m [caliper] [report-builder] 	
++-----------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name            | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|-----------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| eth12-rebalance | 30   | 0    | 5.2             | 12.03           | 0.04            | 8.51            | 2.4              |
++-----------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.11.30-12:56:59.536[32m info [39m [caliper] [report-builder] 	### process resource stats ###'
+2026.11.30-12:56:59.537[32m info [39m [caliper] [report-builder] 	
++-----------------------+-----------+-----------+-----------------+-----------------+
+| Name                  | CPU%(max) | CPU%(avg) | Memory(max) [B] | Memory(avg) [B] |
+|-----------------------|-----------|-----------|-----------------|-----------------|
+| node bin/hardhat(sum) | 21.21     | 1.53      | -               | -               |
+|-----------------------|-----------|-----------|-----------------|-----------------|
+| node caliper(sum)     | 22.76     | 17.34     | -               | -               |
++-----------------------+-----------+-----------+-----------------+-----------------+
+
+2026.11.30-12:56:59.537[32m info [39m [caliper] [round-orchestrator] 	Finished round 5 (eth12-rebalance) in 12.722 seconds
+2026.11.30-12:56:59.537[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.11.30-12:56:59.638[32m info [39m [caliper] [report-builder] 	### All test results ###
+2026.11.30-12:56:59.639[32m info [39m [caliper] [report-builder] 	
++------------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name                   | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|------------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| eth12-swap-unprotected | 60   | 0    | 5.1             | 11.91           | 0.16            | 6.07            | 2.6              |
+|------------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| eth12-commit           | 60   | 0    | 5.1             | 11.90           | 0.07            | 6.01            | 4.7              |
+|------------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| eth12-report           | 180  | 0    | 5.0             | 12.03           | 0.17            | 6.11            | 4.9              |
+|------------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| eth12-settle           | 60   | 0    | 5.1             | 12.10           | 0.17            | 6.19            | 4.7              |
+|------------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| eth12-rebalance        | 30   | 0    | 5.2             | 12.03           | 0.04            | 8.51            | 2.4              |
++------------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.11.30-12:56:59.645[32m info [39m [caliper] [report-builder] 	Generated report with path /home/user/manansinghal123/btp-prototype/caliper/report.html
+2026.11.30-12:56:59.645[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.11.30-12:56:59.646[32m info [39m [caliper] [worker-orchestrator] 	Sending exit message to connected workers
+2026.11.30-12:56:59.646[32m info [39m [caliper] [round-orchestrator] 	Benchmark finished in 149.89 seconds. Total rounds: 5. Successful rounds: 5. Failed rounds: 0.
+2026.11.30-12:56:59.646[32m info [39m [caliper] [caliper-engine] 	Network configuration attribute "caliper.command.end" is not present, skipping end command
+2026.11.30-12:56:59.646[32m info [39m [caliper] [cli-launch-manager] 	Benchmark successfully finished!
+2026.11.30-12:56:59.646[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is exiting

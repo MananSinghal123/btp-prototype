@@ -2,8 +2,8 @@
   "label": "commit",
   "transactions": 300,
   "gas": {
-    "mean": 79557,
-    "min": 79497,
+    "mean": 79558,
+    "min": 79509,
     "median": 79557,
     "max": 79605
   },

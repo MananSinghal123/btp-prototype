@@ -21,6 +21,28 @@ Figure~\ref{fig:protocol-flow} gives an overview of the protocol.
 \label{fig:protocol-flow}
 \end{figure}
 
+Figure~\ref{fig:protocol-flow} is read from left to right. Each box is one step, and the label under it names the party that carries it out: the user in Step 1, the arbitrageurs in Step 2, the threshold nodes together with the contract in Step 3, and the contract alone in Steps 4 and 5. The arrow above Steps 1 and 2 marks the interval during which nobody, including the contract, can read the trade. The arrow above Steps 4 and 5 marks what happens inside one atomic transaction: once the trade is opened, the bundle and the refund either both happen or neither does.
+
+\section{System Architecture}
+\label{sec:architecture}
+
+Figure~\ref{fig:architecture} shows the components of MEVRES and the data that flows between them. The numbers on the arrows match the five protocol steps.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{system_architecture.pdf}
+\caption{System architecture of MEVRES. Three groups of actors work off-chain (top) and one smart contract coordinates them on-chain (bottom). Numbered arrows follow the five protocol steps.}
+\label{fig:architecture}
+\end{figure}
+
+\paragraph{Off-chain actors.} The \emph{user's wallet} builds the trade, draws a random salt, computes the commitment $c=H(TX\,\|\,r)$ and encrypts the trade under the committee's public key. The \emph{threshold committee} is a set of $n$ independent nodes that hold shares of the decryption key, generated jointly so that no node ever holds the whole key; any $t+1$ of them can decrypt, while $t$ or fewer learn nothing. The \emph{arbitrageurs} watch external markets such as centralized exchanges and form a belief about the fair price of the risky asset.
+
+\paragraph{The smart contract.} The contract has four internal parts, drawn left to right in the order a trade passes through them. The \emph{commit registry} stores each commitment, ciphertext and collateral. The \emph{report book} stores the arbitrageurs' price reports for the current epoch, an epoch being the set of trades that share one round of bidding. The \emph{verifier and auction} checks that the decrypted trade matches its commitment, converts every report into a bid and selects the winner and the price. The \emph{bundle check} confirms that the front-run, the user's swap and the back-run return the pool to its initial state.
+
+\paragraph{Data flow.} (1) The user sends the commitment and ciphertext to the contract. (2) Arbitrageurs send their price reports, without seeing any trade. (3) After the bid deadline the committee reads the ciphertexts and returns $t+1$ decryption shares, from which the plaintext is recovered. (4) The contract executes the winning arbitrageur's bundle against the pool in one atomic transaction. (5) The payment is split between the user and the liquidity providers; the end-of-epoch rebalancing auction also pays the liquidity providers.
+
+\paragraph{Trust boundaries.} The dashed region in Figure~\ref{fig:architecture} is the blockchain. The block producer decides the order of transactions inside it but sees only ciphertexts until the bid deadline. The committee is the only component that can open a trade early, and only if $t+1$ of its nodes collude. Moving trust from one sequencer to a threshold of independent nodes is the architectural change that distinguishes MEVRES from RediSwap.
+
 \section{Formal Model}
 
 \subsection{Participants}
@@ -82,7 +104,7 @@ If no bid is positive, no bundle is formed and the transaction is not executed i
 
 \section{The Five-Step Protocol}
 
-All five steps complete within one block.
+A trade passes through three dependent phases, each of which needs a block of its own: the commitment is included in one block, the price reports for its epoch are collected until the bid deadline in the next, and decryption, verification, the bundle and the refund are carried out in the block after that. Successive epochs can overlap, so that while one epoch is being settled the next is bidding and a third is collecting commitments. Throughput is therefore not limited by this pipeline, but each trade takes about three blocks from submission to settlement. Section~\ref{sec:latency} measures this latency.
 
 \subsection{Step 1: Commit and Encrypt}
 
@@ -159,6 +181,8 @@ x_1=\frac{-\delta^{x}_{in}+\sqrt{(\delta^{x}_{in})^{2}+4k\,\delta^{x}_{in}/\delt
 \label{eq:frontstate}
 \end{equation}
 which follows from requiring $y_1-k/(x_1+\delta^{x}_{in})=\delta^{y}_{out}$. Figure~\ref{fig:sandwich-curve} shows the three legs on the curve.
+
+The figure plots the pool's two reserves: ETH on the horizontal axis and USDC on the vertical axis. Every possible state of the pool lies on the black curve $x\cdot y=k$. The bundle starts at the initial state $s_0$. The front-run (orange, short) moves the pool to $s_1$, the point from which the user's swap returns exactly the minimum output. The user's swap (blue) then moves the pool down the curve to $s_2$. The back-run (orange, long) returns the pool to $s_0$. Because the path is a closed loop, the pool ends where it began and the next bundle in the block starts from the same state, which is what makes bundles independent of one another (Theorem~\ref{thm:independence}).
 
 \begin{figure}[h]
 \centering

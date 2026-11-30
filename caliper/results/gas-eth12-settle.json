@@ -1,0 +1,14 @@
+{
+  "label": "eth12-settle",
+  "transactions": 60,
+  "gas": {
+    "mean": 120181,
+    "min": 109435,
+    "median": 129638,
+    "max": 163869
+  },
+  "events": {
+    "BundleChecked": 60,
+    "Settled": 60
+  }
+}

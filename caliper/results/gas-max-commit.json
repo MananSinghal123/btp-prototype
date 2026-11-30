@@ -2,7 +2,7 @@
   "label": "max-commit",
   "transactions": 1500,
   "gas": {
-    "mean": 79573,
+    "mean": 79572,
     "min": 79497,
     "median": 79569,
     "max": 79617

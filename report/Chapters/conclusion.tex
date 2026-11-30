@@ -2,12 +2,13 @@
 
 This dissertation addressed a specific weakness in MEV redistribution: mechanisms such as RediSwap return MEV to users and liquidity providers, but only while a private sequencer can be trusted not to read the transactions it carries. MEVRES removes that assumption. A user commits to a trade and encrypts it under a threshold key; arbitrageurs bid without seeing it; the trade is decrypted only after bids are fixed, checked against its commitment, and executed in an atomic sandwich bundle whose proceeds are refunded.
 
-The work has three results.
+The work has four results.
 
 \begin{itemize}
     \item \textbf{The mechanism has the properties required of it.} We proved that bundles are independent, that truthful reporting is a dominant strategy, that participation is individually rational for arbitrageurs, users and liquidity providers, and that an arbitrageur gains nothing from bidding under several identities.
     \item \textbf{It is implementable.} A prototype executes the commitment, encryption, secret sharing, auction and bundle for real, and verifies on every run that the commitment binds, that $t$ nodes cannot decrypt, and that the pool returns to its initial state. A Solidity contract runs the on-chain steps: all 11{,}700 transactions of a Hyperledger Caliper benchmark succeeded, and a trade costs about 10.7 times the gas of a plain swap with six bidders and two trades per epoch, or about 4 times when 50 trades share an epoch.
     \item \textbf{It improves outcomes in simulation.} Over 1{,}000 runs against a worst-case attacker, the average cost of trading fell from 164 to 36 basis points, and liquidity provider returns went from a loss in 99\% of runs to a profit in all of them. Against an attacker who targets only 5\% of profitable trades the reduction is still 52\%, and the auction halves the cost of encryption alone. About 78\% of the auctioned MEV returned to users and 13\% to liquidity providers. A sequencer-based design matches these figures only while its sequencer is honest, and loses about 1.3 basis points of user cost for every percentage point of compromise probability.
+    \item \textbf{Its costs are in gas and latency, not computing power.} On a local blockchain node every MEVRES operation sustained about 100 transactions per second, as a plain swap did, and the node's CPU use stayed below 42\% of one core while tracking each operation's gas. The off-chain cryptography takes under a millisecond per trade even with a committee of 101 nodes. The price is about ten times the gas of a swap, reducible to about four by batching, and about 30 seconds from submission to settlement with 12-second blocks against about 6 seconds for a swap, because a trade must stay hidden until bidding ends.
 \end{itemize}
 
 MEVRES does not eliminate the sandwich; it turns it from an attack into a priced service. Arbitrageurs continue to bring external price information into the pool, and are paid a small share for doing so, while the larger share goes back to the parties who would otherwise have borne the cost.
@@ -20,7 +21,7 @@ MEVRES does not eliminate the sandwich; it turns it from an attack into a priced
 
 \paragraph{Key generation.} The protocol assumes distributed key generation. The prototype uses a dealer instead, which would be a single point of trust in a deployment.
 
-\paragraph{Cost and latency.} A submission carries a commitment and a ciphertext, and each block needs a bidding phase and a decryption round. We measured the gas on a local chain (Section~\ref{sec:onchain}): about 10.7 times a plain swap per trade with the default settings. That figure is a lower bound, since the contract does not verify decryption shares, uses ledger balances instead of tokens and posts price reports in the clear. The delay the extra rounds add on a public network was not measured.
+\paragraph{Cost and latency.} A trade needs three dependent phases, each in its own block, so with 12-second blocks it takes about five times as long as a plain swap to settle (Section~\ref{sec:latency}). It also costs about 10.7 times the gas of a plain swap with the default settings (Section~\ref{sec:gas-cost}). The gas figure is a lower bound, since the contract does not verify decryption shares, uses ledger balances instead of tokens and posts price reports in the clear. All performance figures come from one machine and a local node, not a public network.
 
 \paragraph{The refund parameter matters.} Users are always filled at their stated minimum output, so their benefit comes entirely from the refund. With $\alpha=0$ users are slightly worse off than on an unprotected pool. The mechanism protects users only when $\alpha$ is large for sandwich MEV, and when users set slippage tolerances with this in mind.
 
@@ -32,7 +33,9 @@ MEVRES does not eliminate the sandwich; it turns it from an attack into a priced
 
 \paragraph{Testnet deployment.} The contract has been benchmarked on a local chain. Deploying it on a public testnet with a real threshold committee would measure latency and MEV capture, and verifying decryption shares on-chain and sealing price reports would show how much they add to the gas cost.
 
-\paragraph{Latency.} The decryption round is on the critical path of every block. Batched decryption, and committees chosen to be small without weakening the threshold assumption, are natural directions.
+\paragraph{Latency.} The bidding and decryption rounds put about two extra blocks between submission and settlement. Shorter bidding windows, faster block times on a rollup, batched decryption, and committees chosen to be small without weakening the threshold assumption are natural directions.
+
+\paragraph{Cheaper bidding.} Price reports are the largest part of the gas per trade. Packing a report into one storage slot, collecting reports off-chain with signatures, or sharing one round of bids across more trades would reduce it.
 
 \paragraph{Adaptive redistribution.} The parameter $\alpha$ is fixed. A rule that sets it per transaction, according to how much of the MEV arises from the user's slippage tolerance and how much from stale pool prices, could improve the split between users and LPs.
 

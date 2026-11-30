@@ -59,3 +59,14 @@ test:
       workload:
         module: workloads/mevres.js
         arguments: { <<: *plan, op: rebalance, label: rebalance }
+
+# CPU and memory of the Hardhat node (the "blockchain") and of the Caliper worker that
+# generates load, sampled every second by Caliper's process monitor.
+monitors:
+  resource:
+    - module: process
+      options:
+        interval: 1
+        processes:
+          - { command: node, arguments: 'bin/hardhat', multiOutput: sum }
+          - { command: node, arguments: 'caliper', multiOutput: sum }

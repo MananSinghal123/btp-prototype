@@ -11,6 +11,24 @@ const usd = (gas) => '$' + (gas * gwei * 1e-9 * ethUsd).toFixed(2);
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const read = (f) => (fs.existsSync(path.join(R, f)) ? fs.readFileSync(path.join(R, f), 'utf8') : null);
 
+/* CPU and memory per round, from the process monitor tables that precede each
+   "Finished round N (label)" line */
+function resourceTables(file) {
+    const log = read(file);
+    if (!log) return {};
+    const out = {};
+    let rows = [];
+    for (const l of log.replace(/\x1b\[[0-9;]*m/g, '').split('\n')) {
+        const m = l.match(/Finished round \d+ \(([^)]+)\)/);
+        if (m) { out[m[1]] = rows; rows = []; continue; }
+        if (/^\| node /.test(l)) {
+            const c = l.split('|').map(x => x.trim()).filter(Boolean);
+            rows.push({ process: c[0].includes('hardhat') ? 'node' : 'caliper', cpuMax: parseFloat(c[1]), cpuAvg: parseFloat(c[2]) });
+        }
+    }
+    return out;
+}
+
 /* the final "All test results" table of a Caliper log */
 function caliperTable(file) {
     const log = read(file);
@@ -26,19 +44,42 @@ function caliperTable(file) {
 const out = [];
 const say = (s = '') => out.push(s);
 say('# MEVRES on Hyperledger Caliper: results\n');
-say('Local Hardhat node, Caliper 0.6.0, one worker. The latency run uses automining (one block per transaction);');
-say('the throughput run mines a block every second from a mempool.');
-say('Latency and throughput describe this local node only, not Ethereum mainnet, where a block takes about 12 seconds.');
+say('Local Hardhat node, Caliper 0.6.0, one worker. Three block-time settings: automining (one block per');
+say('transaction) at a fixed 50 TPS, a block every second at the maximum sustainable rate, and a block every');
+say('12 seconds, as on Ethereum, at 5 TPS. CPU is the sum over the Hardhat node process and, separately, the');
+say('Caliper processes that generate load; 100% is one fully used core. Memory could not be read by the monitor.');
+say('Throughput and CPU describe this machine only. Latency under 12-second blocks is set by the block time.');
 say(`Dollar figures assume ${gwei} gwei and $${ethUsd} per ETH.\n`);
 
-for (const [file, title] of [['caliper-latency.log', 'fixed 50 TPS send rate, automining'], ['caliper-throughput.log', 'maximum sustained throughput, 1-second blocks']]) {
+const summary = { runs: {} };
+for (const [file, key, title] of [['caliper-latency.log', 'automine', 'fixed 50 TPS send rate, automining'],
+                                  ['caliper-throughput.log', 'block1s', 'maximum sustained throughput, 1-second blocks'],
+                                  ['caliper-latency-12s.log', 'block12s', 'Ethereum-like 12-second blocks, 5 TPS']]) {
     const t = caliperTable(file);
     if (!t) continue;
+    const res = resourceTables(file);
     say(`## Caliper: ${title}\n`);
-    say('| Round | Succeeded | Failed | Send rate (TPS) | Throughput (TPS) | Avg latency (s) | Max latency (s) |');
-    say('|---|---|---|---|---|---|---|');
-    t.forEach(r => say(`| ${r.name} | ${r.succ} | ${r.fail} | ${r.send} | ${r.tput} | ${r.avgLat} | ${r.maxLat} |`));
+    say('| Round | Succeeded | Failed | Send rate (TPS) | Throughput (TPS) | Avg latency (s) | Max latency (s) | Node CPU avg / max (%) | Caliper CPU avg (%) |');
+    say('|---|---|---|---|---|---|---|---|---|');
+    t.forEach(r => {
+        const rr = res[r.name] || [];
+        const nd = rr.find(x => x.process === 'node'), cl = rr.find(x => x.process === 'caliper');
+        r.node = nd || null; r.caliper = cl || null;
+        say(`| ${r.name} | ${r.succ} | ${r.fail} | ${r.send} | ${r.tput} | ${r.avgLat} | ${r.maxLat} | `
+          + `${nd ? nd.cpuAvg.toFixed(1) + ' / ' + nd.cpuMax.toFixed(1) : '—'} | ${cl ? cl.cpuAvg.toFixed(1) : '—'} |`);
+    });
+    summary.runs[key] = t;
     say();
+}
+
+const off = read('offchain.json') && JSON.parse(read('offchain.json'));
+if (off) {
+    say(`## Off-chain cryptography (prototype code, ${off.iters} iterations per cell, Node ${off.node})\n`);
+    say('| Committee n | Threshold t+1 | Operation | Mean (ms) | p95 (ms) | CPU per op (ms) |');
+    say('|---|---|---|---|---|---|');
+    off.rows.forEach(r => say(`| ${r.n} | ${r.t + 1} | ${r.op} | ${r.mean.toFixed(3)} | ${r.p95.toFixed(3)} | ${r.cpuMsPerOp.toFixed(3)} |`));
+    say();
+    summary.offchain = off;
 }
 
 const ops = ['swap-unprotected', 'commit', 'report', 'settle', 'rebalance'];
@@ -73,4 +114,7 @@ if (scaling) {
 }
 
 fs.writeFileSync(path.join(R, 'RESULTS.md'), out.join('\n'));
+summary.gas = gas;
+summary.scaling = scaling;
+fs.writeFileSync(path.join(R, 'summary.json'), JSON.stringify(summary, null, 2));
 console.log(out.join('\n'));

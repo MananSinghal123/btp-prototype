@@ -1,0 +1,73 @@
+# MEVRES on Hyperledger Caliper: latency with Ethereum-like 12-second blocks.
+# Run against a node mining a block every 12 seconds (BLOCK_TIME_MS=12000, see hardhat.config.js).
+# A smaller plan at 5 TPS: 60 trades, 2 per epoch (30 epochs), 6 bidders.
+# One full protocol pipeline plus the unprotected baseline.
+# Rounds must stay in this order and use one worker; see workloads/mevres.js.
+# The plan arguments (trades, tradesPerEpoch, bidders, seed) must match in every round.
+# txNumber must equal the number of transactions the round's op produces:
+#   swap, commit, settle: trades   report: epochs x bidders   rebalance: epochs
+# vol: 0 holds the external price at the pool price. Caliper runs every settle before any
+# rebalance, so a drifting price would leave later epochs facing a stale pool and produce
+# trades no bidder wants; that is an artifact of round ordering, not of the mechanism.
+simple: &plan
+  trades: 60
+  tradesPerEpoch: 2
+  bidders: 6
+  seed: 42
+  vol: 0
+
+test:
+  name: mevres-12s-blocks
+  description: MEVRES contract (commit, blind report, settle, rebalance) against an unprotected swap
+  workers:
+    number: 1
+  rounds:
+    - label: eth12-swap-unprotected
+      description: Baseline constant-product swap with no MEV protection
+      txNumber: 60
+      rateControl: &rate
+        type: fixed-rate
+        opts:
+          tps: 5
+      workload:
+        module: workloads/mevres.js
+        arguments: { <<: *plan, op: swap, label: eth12-swap-unprotected }
+    - label: eth12-commit
+      description: Step 1, hash commitment and AES-256-GCM ciphertext
+      txNumber: 60
+      rateControl: *rate
+      workload:
+        module: workloads/mevres.js
+        arguments: { <<: *plan, op: commit, label: eth12-commit }
+    - label: eth12-report
+      description: Step 2, blind price reports (6 per epoch)
+      txNumber: 180
+      rateControl: *rate
+      workload:
+        module: workloads/mevres.js
+        arguments: { <<: *plan, op: report, label: eth12-report }
+    - label: eth12-settle
+      description: Steps 3-5, verify commitment, second-price auction, bundle check, refund
+      txNumber: 60
+      rateControl: *rate
+      workload:
+        module: workloads/mevres.js
+        arguments: { <<: *plan, op: settle, label: eth12-settle }
+    - label: eth12-rebalance
+      description: End of epoch, auction of the move to the external price
+      txNumber: 30
+      rateControl: *rate
+      workload:
+        module: workloads/mevres.js
+        arguments: { <<: *plan, op: rebalance, label: eth12-rebalance }
+
+# CPU and memory of the Hardhat node (the "blockchain") and of the Caliper worker that
+# generates load, sampled every second by Caliper's process monitor.
+monitors:
+  resource:
+    - module: process
+      options:
+        interval: 1
+        processes:
+          - { command: node, arguments: 'bin/hardhat', multiOutput: sum }
+          - { command: node, arguments: 'caliper', multiOutput: sum }

@@ -1,0 +1,13 @@
+{
+  "label": "eth12-report",
+  "transactions": 180,
+  "gas": {
+    "mean": 78516,
+    "min": 75655,
+    "median": 75667,
+    "max": 92767
+  },
+  "events": {
+    "Reported": 180
+  }
+}

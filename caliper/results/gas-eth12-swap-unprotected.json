@@ -1,0 +1,13 @@
+{
+  "label": "eth12-swap-unprotected",
+  "transactions": 60,
+  "gas": {
+    "mean": 51966,
+    "min": 50804,
+    "median": 50816,
+    "max": 102141
+  },
+  "events": {
+    "Swapped": 60
+  }
+}

@@ -4,6 +4,30 @@ Public blockchains were designed to agree on \emph{which} transactions are valid
 
 The best-known example is the \emph{sandwich attack}. An attacker sees a pending swap, places one trade before it (front-running) to push the price against the victim, and a second trade after it (back-running) to sell at the inflated price~\cite{zhou2021high}. The attacker's gain equals the victim's loss. The total profit available from including, excluding or reordering transactions in a block is called \textbf{Maximal Extractable Value (MEV)}~\cite{daian2020flash,yang2022sok}. Block producers can extract it directly, but so can any \emph{searcher} who watches the public mempool and pays for favourable placement~\cite{flashbots2022}. Measurements on Ethereum put the extracted value in the hundreds of millions of dollars~\cite{qin2022quantifying}.
 
+This value is not created by the attacker; it is taken from ordinary traders and from the liquidity providers who fund the exchanges. MEV also distorts the incentives of the parties who build blocks, since ordering transactions becomes a source of profit in its own right~\cite{daian2020flash}. Reducing the harm of MEV, or at least returning the value to the people who pay for it, is therefore one of the central open problems in decentralized finance.
+
+\section{Decentralized Exchanges and Automated Market Makers}
+
+A traditional exchange matches buyers and sellers through an order book. Most decentralized exchanges instead use an \emph{automated market maker} (AMM): a smart contract that holds reserves of two assets and quotes a price from a fixed formula~\cite{angeris2020improved}. In the constant product design used by Uniswap~\cite{adams2020uniswap}, the product of the two reserves stays constant, so every trade moves the price along a curve. A large trade moves it further, which is called \emph{price impact}.
+
+Three properties of AMMs matter for this dissertation.
+\begin{itemize}
+    \item \textbf{Liquidity comes from liquidity providers (LPs).} Anyone can deposit both assets and earn a share of the swap fee. LPs carry the risk that the pool's price is stale when the market moves, and arbitrageurs profit from that gap at the LPs' expense~\cite{milionis2022lvr}.
+    \item \textbf{A trade states its worst acceptable price.} Because other trades may execute first, a user sets a \emph{slippage tolerance}: a minimum output below which the trade reverts. A larger tolerance makes a trade less likely to fail but leaves more room for an attacker.
+    \item \textbf{Execution is order-sensitive.} The same set of trades gives each trader a different price depending on the order in which they run. Whoever chooses the order can therefore choose who wins.
+\end{itemize}
+
+\section{How Value Is Extracted}
+
+On Ethereum a user's transaction waits in a public \emph{mempool} before a block producer includes it. Every pending swap reveals its direction, size and minimum output~\cite{lyu2022empirical}. Three kinds of MEV follow from this visibility~\cite{yang2022sok}.
+\begin{itemize}
+    \item \textbf{Arbitrage.} When an AMM's price differs from the price on other exchanges, an arbitrageur trades the gap away. This moves information into the pool, but the profit comes from LPs.
+    \item \textbf{Liquidations.} Lending protocols pay a bonus to whoever closes an under-collateralised loan, and searchers compete to be first.
+    \item \textbf{Sandwich attacks.} An attacker buys just before a victim's swap and sells just after it~\cite{zhou2021high}. The victim receives no more than the minimum they agreed to, and the attacker keeps the difference.
+\end{itemize}
+
+The sandwich attack is the most direct harm to users and the focus of this work. As an example from the prototype in Chapter~\ref{ch:result}, a user who sells 25 ETH with a 1\% slippage tolerance loses 744 USDC to a sandwich on a pool holding 5{,}000 ETH. Extraction is carried out by specialised \emph{searchers}, who submit bundles of transactions to \emph{block builders}, who in turn sell complete blocks to the validator that proposes them~\cite{flashbots2022,heimbach2023pbs}. Each of these parties can see the user's transaction before it executes.
+
 \section{Background}
 
 This section fixes the model and notation used in the rest of the dissertation. The model follows the one used by RediSwap~\cite{zhang2024rediswap}, on which our mechanism builds.
@@ -55,6 +79,21 @@ The problem addressed in this dissertation is:
 \emph{How can an AMM-based DEX redistribute MEV to users and liquidity providers without trusting any single party to keep pending transactions private?}
 \end{quote}
 
+\section{Objectives}
+
+The work has five objectives.
+\begin{enumerate}
+    \item \textbf{Design} a mechanism that redistributes MEV to users and liquidity providers without a trusted party that can read pending transactions (Chapter~\ref{ch:new}).
+    \item \textbf{Prove} that the mechanism gives arbitrageurs an incentive to bid truthfully and that no participant is made worse off by taking part (Section~\ref{sec:properties}).
+    \item \textbf{Implement} the protocol, both as an interactive prototype with real cryptography and as a smart contract (Section~\ref{sec:sim-setup}, Section~\ref{sec:onchain}).
+    \item \textbf{Evaluate} the economic benefit by simulation, against attackers of different strength and against encryption without redistribution (Section~\ref{sec:sim-results}).
+    \item \textbf{Measure} the cost of running the mechanism: gas, throughput, CPU utilization and latency on a blockchain node (Section~\ref{sec:onchain}).
+\end{enumerate}
+
+\section{Scope}
+
+The dissertation considers a single two-asset constant product pool, sandwich MEV on user swaps and the rebalancing MEV that arises when the pool price becomes stale. Liquidations, MEV that spans several pools or chains, and the economics of block building are outside its scope. The evaluation consists of a market simulation, a smart-contract implementation benchmarked on a local blockchain node, and measurements of the off-chain cryptography. The mechanism has not been deployed on a public network, and the prototype's threshold layer is a symmetric key split by Shamir secret sharing rather than a deployed threshold public-key scheme.
+
 \section{Contributions}
 
 This dissertation makes the following contributions.
@@ -62,7 +101,7 @@ This dissertation makes the following contributions.
     \item \textbf{Protocol.} We design MEVRES, a five-step protocol that combines a hash commitment and threshold encryption with RediSwap's second-price MEV auction, so that no party, including the auction itself, can read a transaction before bids are fixed (Chapter~\ref{ch:new}).
     \item \textbf{Analysis.} We prove bundle independence, dominant-strategy incentive compatibility, individual rationality and bidder-side Sybil-proofness for the mechanism (Section~\ref{sec:properties}).
     \item \textbf{Implementation.} We implement the protocol as an interactive web application in which hashing, encryption and secret sharing are executed for real (Section~\ref{sec:sim-setup}), and implement its on-chain part as a Solidity contract (Section~\ref{sec:onchain}).
-    \item \textbf{Evaluation.} We simulate MEVRES over 1{,}000 runs against an unprotected DEX whose attacker strength we vary and against an encrypted mempool that does not redistribute MEV, study its sensitivity to the number of bidders and to the refund parameter, and quantify how a sequencer-based design degrades when the sequencer is compromised (Section~\ref{sec:sim-results}). We benchmark the contract with Hyperledger Caliper and measure its gas cost (Section~\ref{sec:onchain}).
+    \item \textbf{Evaluation.} We simulate MEVRES over 1{,}000 runs against an unprotected DEX whose attacker strength we vary and against an encrypted mempool that does not redistribute MEV, study its sensitivity to the number of bidders and to the refund parameter, and quantify how a sequencer-based design degrades when the sequencer is compromised (Section~\ref{sec:sim-results}). We benchmark the contract with Hyperledger Caliper~\cite{caliper} and measure its gas cost, throughput, CPU utilization and latency under three block times, together with the cost of the off-chain cryptography (Section~\ref{sec:onchain}).
 \end{enumerate}
 
 \section{Organization of the Dissertation}

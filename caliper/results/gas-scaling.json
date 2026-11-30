@@ -4,31 +4,31 @@
     {
       "bidders": 2,
       "perEpoch": 1,
-      "commit": 78831,
+      "commit": 78819,
       "report": 84217,
       "settle": 203773,
       "rebalance": 137418,
-      "perTrade": 588456,
+      "perTrade": 588444,
       "vsSwap": 11.6
     },
     {
       "bidders": 2,
       "perEpoch": 2,
-      "commit": 78837,
+      "commit": 78825,
       "report": 84217,
       "settle": 150930,
       "rebalance": 137418,
-      "perTrade": 382693,
+      "perTrade": 382681,
       "vsSwap": 7.5
     },
     {
       "bidders": 2,
       "perEpoch": 10,
-      "commit": 78841,
+      "commit": 78842,
       "report": 84217,
       "settle": 110387,
       "rebalance": 137418,
-      "perTrade": 219813,
+      "perTrade": 219814,
       "vsSwap": 4.3
     },
     {
@@ -38,47 +38,47 @@
       "report": 84217,
       "settle": 100574,
       "rebalance": 137418,
-      "perTrade": 185537,
+      "perTrade": 185536,
       "vsSwap": 3.7
     },
     {
       "bidders": 6,
       "perEpoch": 1,
-      "commit": 78843,
+      "commit": 78831,
       "report": 78517,
       "settle": 215140,
       "rebalance": 221362,
-      "perTrade": 986447,
+      "perTrade": 986435,
       "vsSwap": 19.4
     },
     {
       "bidders": 6,
       "perEpoch": 2,
-      "commit": 78843,
+      "commit": 78837,
       "report": 78517,
       "settle": 170901,
       "rebalance": 221362,
-      "perTrade": 595976,
+      "perTrade": 595970,
       "vsSwap": 11.7
     },
     {
       "bidders": 6,
       "perEpoch": 10,
-      "commit": 78833,
+      "commit": 78835,
       "report": 78517,
       "settle": 121778,
       "rebalance": 221362,
-      "perTrade": 269858,
+      "perTrade": 269859,
       "vsSwap": 5.3
     },
     {
       "bidders": 6,
       "perEpoch": 50,
-      "commit": 78834,
+      "commit": 78838,
       "report": 78517,
       "settle": 111959,
       "rebalance": 221362,
-      "perTrade": 204642,
+      "perTrade": 204646,
       "vsSwap": 4
     },
     {
@@ -94,41 +94,41 @@
     {
       "bidders": 12,
       "perEpoch": 2,
-      "commit": 78837,
+      "commit": 78849,
       "report": 77092,
       "settle": 170938,
       "rebalance": 364363,
-      "perTrade": 894509,
+      "perTrade": 894521,
       "vsSwap": 17.6
     },
     {
       "bidders": 12,
       "perEpoch": 10,
-      "commit": 78844,
+      "commit": 78843,
       "report": 77092,
       "settle": 138842,
       "rebalance": 347263,
-      "perTrade": 344923,
+      "perTrade": 344922,
       "vsSwap": 6.8
     },
     {
       "bidders": 12,
       "perEpoch": 50,
-      "commit": 78843,
+      "commit": 78846,
       "report": 77092,
       "settle": 129032,
       "rebalance": 347263,
-      "perTrade": 233322,
+      "perTrade": 233325,
       "vsSwap": 4.6
     },
     {
       "bidders": 24,
       "perEpoch": 1,
-      "commit": 78855,
+      "commit": 78831,
       "report": 76379,
       "settle": 266246,
       "rebalance": 599030,
-      "perTrade": 2777227,
+      "perTrade": 2777203,
       "vsSwap": 54.6
     },
     {
@@ -144,21 +144,21 @@
     {
       "bidders": 24,
       "perEpoch": 10,
-      "commit": 78837,
+      "commit": 78842,
       "report": 76379,
       "settle": 173004,
       "rebalance": 599030,
-      "perTrade": 495053,
+      "perTrade": 495058,
       "vsSwap": 9.7
     },
     {
       "bidders": 24,
       "perEpoch": 50,
-      "commit": 78840,
+      "commit": 78838,
       "report": 76379,
       "settle": 163149,
       "rebalance": 599030,
-      "perTrade": 290632,
+      "perTrade": 290629,
       "vsSwap": 5.7
     },
     {
@@ -174,31 +174,31 @@
     {
       "bidders": 32,
       "perEpoch": 2,
-      "commit": 78843,
+      "commit": 78837,
       "report": 76201,
       "settle": 244803,
       "rebalance": 766870,
-      "perTrade": 1926297,
+      "perTrade": 1926291,
       "vsSwap": 37.9
     },
     {
       "bidders": 32,
       "perEpoch": 10,
-      "commit": 78870,
+      "commit": 78874,
       "report": 76201,
       "settle": 195750,
       "rebalance": 766870,
-      "perTrade": 595150,
+      "perTrade": 595154,
       "vsSwap": 11.7
     },
     {
       "bidders": 32,
       "perEpoch": 50,
-      "commit": 78843,
+      "commit": 78844,
       "report": 76201,
       "settle": 185895,
       "rebalance": 766870,
-      "perTrade": 328843,
+      "perTrade": 328845,
       "vsSwap": 6.5
     }
   ],

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs the whole MEVRES Caliper benchmark from this folder:
-#   compile -> smoke test -> gas scaling -> local Hardhat node -> Caliper (latency, throughput)
+#   compile -> smoke test -> gas scaling -> off-chain crypto timing -> local Hardhat node ->
+#   Caliper (automine at 50 TPS, maximum rate with 1 s blocks, 12 s blocks)
 # Results land in results/. Needs Node 18+ and `npm install` followed by
 # `npx caliper bind --caliper-bind-sut ethereum:1.3` (see README.md).
 set -euo pipefail
@@ -10,6 +11,7 @@ mkdir -p results
 node scripts/compile.js
 node scripts/smoke-test.js
 node scripts/gas-scaling.js | tee results/gas-scaling.md
+node ../prototype/bench/offchain.mjs --json results/offchain.json | tee results/offchain.md
 
 run_caliper() {  # $1 = benchmark config, $2 = report name, $3 = block time in ms (0 = automine)
   # run the node binary directly so $! is the node itself, not an npx wrapper
@@ -48,6 +50,7 @@ run_caliper() {  # $1 = benchmark config, $2 = report name, $3 = block time in m
   wait $node_pid 2>/dev/null || true
 }
 
-run_caliper benchmarks/config.yaml caliper-latency 0          # automine: execution latency
-run_caliper benchmarks/throughput.yaml caliper-throughput 1000  # 1 s blocks from a mempool
+run_caliper benchmarks/config.yaml caliper-latency 0              # automine: execution latency, CPU at 50 TPS
+run_caliper benchmarks/throughput.yaml caliper-throughput 1000      # 1 s blocks from a mempool
+run_caliper benchmarks/latency-12s.yaml caliper-latency-12s 12000   # Ethereum-like 12 s blocks
 node scripts/summarize.js

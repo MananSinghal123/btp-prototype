@@ -1,0 +1,790 @@
+{
+  "runs": {
+    "automine": [
+      {
+        "name": "swap-unprotected",
+        "succ": 300,
+        "fail": 0,
+        "send": 50.2,
+        "maxLat": 0.02,
+        "minLat": 0,
+        "avgLat": 0,
+        "tput": 50.1,
+        "node": {
+          "process": "node",
+          "cpuMax": 11.11,
+          "cpuAvg": 5.03
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 36.19,
+          "cpuAvg": 24.36
+        }
+      },
+      {
+        "name": "commit",
+        "succ": 300,
+        "fail": 0,
+        "send": 50.2,
+        "maxLat": 0.01,
+        "minLat": 0,
+        "avgLat": 0,
+        "tput": 50.2,
+        "node": {
+          "process": "node",
+          "cpuMax": 10.34,
+          "cpuAvg": 4.85
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 32.04,
+          "cpuAvg": 22.89
+        }
+      },
+      {
+        "name": "report",
+        "succ": 900,
+        "fail": 0,
+        "send": 50.1,
+        "maxLat": 0.01,
+        "minLat": 0,
+        "avgLat": 0,
+        "tput": 50,
+        "node": {
+          "process": "node",
+          "cpuMax": 10.2,
+          "cpuAvg": 6.22
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 29.25,
+          "cpuAvg": 22.56
+        }
+      },
+      {
+        "name": "settle",
+        "succ": 300,
+        "fail": 0,
+        "send": 50.2,
+        "maxLat": 0.02,
+        "minLat": 0,
+        "avgLat": 0,
+        "tput": 50.1,
+        "node": {
+          "process": "node",
+          "cpuMax": 17,
+          "cpuAvg": 7.99
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 29.41,
+          "cpuAvg": 19.98
+        }
+      },
+      {
+        "name": "rebalance",
+        "succ": 150,
+        "fail": 0,
+        "send": 50.4,
+        "maxLat": 0.17,
+        "minLat": 0.01,
+        "avgLat": 0.03,
+        "tput": 50.1,
+        "node": {
+          "process": "node",
+          "cpuMax": 66,
+          "cpuAvg": 17.1
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 27.18,
+          "cpuAvg": 19.05
+        }
+      }
+    ],
+    "block1s": [
+      {
+        "name": "max-swap-unprotected",
+        "succ": 1500,
+        "fail": 0,
+        "send": 112.2,
+        "maxLat": 1.11,
+        "minLat": 0.02,
+        "avgLat": 0.58,
+        "tput": 106.6,
+        "node": {
+          "process": "node",
+          "cpuMax": 33.64,
+          "cpuAvg": 14.63
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 54.72,
+          "cpuAvg": 32.45
+        }
+      },
+      {
+        "name": "max-commit",
+        "succ": 1500,
+        "fail": 0,
+        "send": 120.4,
+        "maxLat": 1.12,
+        "minLat": 0.04,
+        "avgLat": 0.57,
+        "tput": 111.6,
+        "node": {
+          "process": "node",
+          "cpuMax": 30.39,
+          "cpuAvg": 14.82
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 50,
+          "cpuAvg": 30.98
+        }
+      },
+      {
+        "name": "max-report",
+        "succ": 4500,
+        "fail": 0,
+        "send": 120.1,
+        "maxLat": 1.1,
+        "minLat": 0.04,
+        "avgLat": 0.57,
+        "tput": 119.4,
+        "node": {
+          "process": "node",
+          "cpuMax": 28.28,
+          "cpuAvg": 18.26
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 43.16,
+          "cpuAvg": 30.97
+        }
+      },
+      {
+        "name": "max-settle",
+        "succ": 1500,
+        "fail": 0,
+        "send": 97.9,
+        "maxLat": 1.53,
+        "minLat": 0.12,
+        "avgLat": 0.75,
+        "tput": 96.4,
+        "node": {
+          "process": "node",
+          "cpuMax": 61.39,
+          "cpuAvg": 24.65
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 50.52,
+          "cpuAvg": 30.58
+        }
+      },
+      {
+        "name": "max-rebalance",
+        "succ": 750,
+        "fail": 0,
+        "send": 130.1,
+        "maxLat": 2,
+        "minLat": 0.48,
+        "avgLat": 1.35,
+        "tput": 105.2,
+        "node": {
+          "process": "node",
+          "cpuMax": 95.88,
+          "cpuAvg": 41.2
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 37.62,
+          "cpuAvg": 24.8
+        }
+      }
+    ],
+    "block12s": [
+      {
+        "name": "eth12-swap-unprotected",
+        "succ": 60,
+        "fail": 0,
+        "send": 5.1,
+        "maxLat": 11.91,
+        "minLat": 0.16,
+        "avgLat": 6.07,
+        "tput": 2.6,
+        "node": {
+          "process": "node",
+          "cpuMax": 6.12,
+          "cpuAvg": 0.79
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 25.2,
+          "cpuAvg": 17.6
+        }
+      },
+      {
+        "name": "eth12-commit",
+        "succ": 60,
+        "fail": 0,
+        "send": 5.1,
+        "maxLat": 11.9,
+        "minLat": 0.07,
+        "avgLat": 6.01,
+        "tput": 4.7,
+        "node": {
+          "process": "node",
+          "cpuMax": 7,
+          "cpuAvg": 1.16
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 21.57,
+          "cpuAvg": 17.03
+        }
+      },
+      {
+        "name": "eth12-report",
+        "succ": 180,
+        "fail": 0,
+        "send": 5,
+        "maxLat": 12.03,
+        "minLat": 0.17,
+        "avgLat": 6.11,
+        "tput": 4.9,
+        "node": {
+          "process": "node",
+          "cpuMax": 6.19,
+          "cpuAvg": 1.21
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 24.51,
+          "cpuAvg": 17.53
+        }
+      },
+      {
+        "name": "eth12-settle",
+        "succ": 60,
+        "fail": 0,
+        "send": 5.1,
+        "maxLat": 12.1,
+        "minLat": 0.17,
+        "avgLat": 6.19,
+        "tput": 4.7,
+        "node": {
+          "process": "node",
+          "cpuMax": 14.58,
+          "cpuAvg": 1.4
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 20.39,
+          "cpuAvg": 17.05
+        }
+      },
+      {
+        "name": "eth12-rebalance",
+        "succ": 30,
+        "fail": 0,
+        "send": 5.2,
+        "maxLat": 12.03,
+        "minLat": 0.04,
+        "avgLat": 8.51,
+        "tput": 2.4,
+        "node": {
+          "process": "node",
+          "cpuMax": 21.21,
+          "cpuAvg": 1.53
+        },
+        "caliper": {
+          "process": "caliper",
+          "cpuMax": 22.76,
+          "cpuAvg": 17.34
+        }
+      }
+    ]
+  },
+  "offchain": {
+    "iters": 2000,
+    "node": "v22.23.4",
+    "rows": [
+      {
+        "n": 5,
+        "t": 2,
+        "op": "seal",
+        "mean": 0.18611890350000085,
+        "p50": 0.15241499999996222,
+        "p95": 0.36679900000001453,
+        "cpuMsPerOp": 0.19335249999999998,
+        "cpuUtilPct": 103.5107518228377
+      },
+      {
+        "n": 5,
+        "t": 2,
+        "op": "combine",
+        "mean": 0.003310756499999599,
+        "p50": 0.0019710000000259242,
+        "p95": 0.005256000000031236,
+        "cpuMsPerOp": 0.0047859999999999995,
+        "cpuUtilPct": 140.848842352594
+      },
+      {
+        "n": 5,
+        "t": 2,
+        "op": "open",
+        "mean": 0.056430835499997896,
+        "p50": 0.048299000000042724,
+        "p95": 0.07822500000008858,
+        "cpuMsPerOp": 0.06793300000000001,
+        "cpuUtilPct": 119.94864348321693
+      },
+      {
+        "n": 5,
+        "t": 2,
+        "op": "verify",
+        "mean": 0.04009376349999928,
+        "p50": 0.031238999999914085,
+        "p95": 0.05148799999994935,
+        "cpuMsPerOp": 0.038761000000000004,
+        "cpuUtilPct": 96.13608152744499
+      },
+      {
+        "n": 11,
+        "t": 5,
+        "op": "seal",
+        "mean": 0.17184704000000017,
+        "p50": 0.1440219999999499,
+        "p95": 0.25057299999991756,
+        "cpuMsPerOp": 0.175172,
+        "cpuUtilPct": 101.77090507794242
+      },
+      {
+        "n": 11,
+        "t": 5,
+        "op": "combine",
+        "mean": 0.00683840800000155,
+        "p50": 0.006053000000065367,
+        "p95": 0.00719400000002679,
+        "cpuMsPerOp": 0.009814999999999999,
+        "cpuUtilPct": 141.94991749477467
+      },
+      {
+        "n": 11,
+        "t": 5,
+        "op": "open",
+        "mean": 0.057063146999999106,
+        "p50": 0.04839700000002267,
+        "p95": 0.08339699999987715,
+        "cpuMsPerOp": 0.060842,
+        "cpuUtilPct": 106.41478883270537
+      },
+      {
+        "n": 11,
+        "t": 5,
+        "op": "verify",
+        "mean": 0.03274825999999791,
+        "p50": 0.0305390000000898,
+        "p95": 0.04129299999999603,
+        "cpuMsPerOp": 0.032184,
+        "cpuUtilPct": 98.01067921729604
+      },
+      {
+        "n": 21,
+        "t": 10,
+        "op": "seal",
+        "mean": 0.20855832999999915,
+        "p50": 0.17034300000000258,
+        "p95": 0.28728899999987334,
+        "cpuMsPerOp": 0.1857065,
+        "cpuUtilPct": 88.98771743659618
+      },
+      {
+        "n": 21,
+        "t": 10,
+        "op": "combine",
+        "mean": 0.020862279499997614,
+        "p50": 0.018508999999994558,
+        "p95": 0.023779999999987922,
+        "cpuMsPerOp": 0.021981,
+        "cpuUtilPct": 105.01957345837513
+      },
+      {
+        "n": 21,
+        "t": 10,
+        "op": "open",
+        "mean": 0.05263796849999665,
+        "p50": 0.0476410000001124,
+        "p95": 0.07297700000003715,
+        "cpuMsPerOp": 0.0510355,
+        "cpuUtilPct": 96.7656775475936
+      },
+      {
+        "n": 21,
+        "t": 10,
+        "op": "verify",
+        "mean": 0.044988798999999406,
+        "p50": 0.03219799999988027,
+        "p95": 0.05273099999999431,
+        "cpuMsPerOp": 0.0330325,
+        "cpuUtilPct": 73.25202094747227
+      },
+      {
+        "n": 51,
+        "t": 25,
+        "op": "seal",
+        "mean": 0.35338203250000505,
+        "p50": 0.30187500000010914,
+        "p95": 0.5364420000000791,
+        "cpuMsPerOp": 0.2978745,
+        "cpuUtilPct": 84.2548695995059
+      },
+      {
+        "n": 51,
+        "t": 25,
+        "op": "combine",
+        "mean": 0.11768076649999738,
+        "p50": 0.1091999999998734,
+        "p95": 0.13440900000023248,
+        "cpuMsPerOp": 0.112728,
+        "cpuUtilPct": 95.71840610869697
+      },
+      {
+        "n": 51,
+        "t": 25,
+        "op": "open",
+        "mean": 0.056595230499998476,
+        "p50": 0.048866000000089116,
+        "p95": 0.07768600000008519,
+        "cpuMsPerOp": 0.052329,
+        "cpuUtilPct": 92.2966269206537
+      },
+      {
+        "n": 51,
+        "t": 25,
+        "op": "verify",
+        "mean": 0.03508842150000237,
+        "p50": 0.032044000000041706,
+        "p95": 0.0474659999999858,
+        "cpuMsPerOp": 0.0327355,
+        "cpuUtilPct": 93.00475960604334
+      },
+      {
+        "n": 101,
+        "t": 50,
+        "op": "seal",
+        "mean": 0.8646283434999966,
+        "p50": 0.7856979999996838,
+        "p95": 1.2189920000000711,
+        "cpuMsPerOp": 0.7780410000000001,
+        "cpuUtilPct": 89.96670574170777
+      },
+      {
+        "n": 101,
+        "t": 50,
+        "op": "combine",
+        "mean": 0.46871910050000176,
+        "p50": 0.46447299999999814,
+        "p95": 0.5253159999992931,
+        "cpuMsPerOp": 0.4684465,
+        "cpuUtilPct": 99.9174520400779
+      },
+      {
+        "n": 101,
+        "t": 50,
+        "op": "open",
+        "mean": 0.052557435500010796,
+        "p50": 0.045256000000335916,
+        "p95": 0.06563900000037393,
+        "cpuMsPerOp": 0.048769,
+        "cpuUtilPct": 92.61348624905129
+      },
+      {
+        "n": 101,
+        "t": 50,
+        "op": "verify",
+        "mean": 0.04527909099998806,
+        "p50": 0.031090999999833002,
+        "p95": 0.0508270000000266,
+        "cpuMsPerOp": 0.0321405,
+        "cpuUtilPct": 70.75905440647072
+      }
+    ]
+  },
+  "gas": {
+    "swap-unprotected": {
+      "label": "swap-unprotected",
+      "transactions": 300,
+      "gas": {
+        "mean": 51055,
+        "min": 50804,
+        "median": 50828,
+        "max": 102141
+      },
+      "events": {
+        "Swapped": 300
+      }
+    },
+    "commit": {
+      "label": "commit",
+      "transactions": 300,
+      "gas": {
+        "mean": 79558,
+        "min": 79509,
+        "median": 79557,
+        "max": 79605
+      },
+      "events": {
+        "Committed": 300
+      }
+    },
+    "report": {
+      "label": "report",
+      "transactions": 900,
+      "gas": {
+        "mean": 78516,
+        "min": 75655,
+        "median": 75667,
+        "max": 92767
+      },
+      "events": {
+        "Reported": 900
+      }
+    },
+    "settle": {
+      "label": "settle",
+      "transactions": 300,
+      "gas": {
+        "mean": 119721,
+        "min": 109416,
+        "median": 129633,
+        "max": 163869
+      },
+      "events": {
+        "BundleChecked": 300,
+        "Settled": 300
+      }
+    },
+    "rebalance": {
+      "label": "rebalance",
+      "transactions": 150,
+      "gas": {
+        "mean": 221354,
+        "min": 221338,
+        "median": 221354,
+        "max": 221370
+      },
+      "events": {
+        "Rebalanced": 150
+      }
+    }
+  },
+  "scaling": {
+    "swap": 50829,
+    "rows": [
+      {
+        "bidders": 2,
+        "perEpoch": 1,
+        "commit": 78819,
+        "report": 84217,
+        "settle": 203773,
+        "rebalance": 137418,
+        "perTrade": 588444,
+        "vsSwap": 11.6
+      },
+      {
+        "bidders": 2,
+        "perEpoch": 2,
+        "commit": 78825,
+        "report": 84217,
+        "settle": 150930,
+        "rebalance": 137418,
+        "perTrade": 382681,
+        "vsSwap": 7.5
+      },
+      {
+        "bidders": 2,
+        "perEpoch": 10,
+        "commit": 78842,
+        "report": 84217,
+        "settle": 110387,
+        "rebalance": 137418,
+        "perTrade": 219814,
+        "vsSwap": 4.3
+      },
+      {
+        "bidders": 2,
+        "perEpoch": 50,
+        "commit": 78846,
+        "report": 84217,
+        "settle": 100574,
+        "rebalance": 137418,
+        "perTrade": 185536,
+        "vsSwap": 3.7
+      },
+      {
+        "bidders": 6,
+        "perEpoch": 1,
+        "commit": 78831,
+        "report": 78517,
+        "settle": 215140,
+        "rebalance": 221362,
+        "perTrade": 986435,
+        "vsSwap": 19.4
+      },
+      {
+        "bidders": 6,
+        "perEpoch": 2,
+        "commit": 78837,
+        "report": 78517,
+        "settle": 170901,
+        "rebalance": 221362,
+        "perTrade": 595970,
+        "vsSwap": 11.7
+      },
+      {
+        "bidders": 6,
+        "perEpoch": 10,
+        "commit": 78835,
+        "report": 78517,
+        "settle": 121778,
+        "rebalance": 221362,
+        "perTrade": 269859,
+        "vsSwap": 5.3
+      },
+      {
+        "bidders": 6,
+        "perEpoch": 50,
+        "commit": 78838,
+        "report": 78517,
+        "settle": 111959,
+        "rebalance": 221362,
+        "perTrade": 204646,
+        "vsSwap": 4
+      },
+      {
+        "bidders": 12,
+        "perEpoch": 1,
+        "commit": 78855,
+        "report": 77092,
+        "settle": 215237,
+        "rebalance": 364363,
+        "perTrade": 1583559,
+        "vsSwap": 31.2
+      },
+      {
+        "bidders": 12,
+        "perEpoch": 2,
+        "commit": 78849,
+        "report": 77092,
+        "settle": 170938,
+        "rebalance": 364363,
+        "perTrade": 894521,
+        "vsSwap": 17.6
+      },
+      {
+        "bidders": 12,
+        "perEpoch": 10,
+        "commit": 78843,
+        "report": 77092,
+        "settle": 138842,
+        "rebalance": 347263,
+        "perTrade": 344922,
+        "vsSwap": 6.8
+      },
+      {
+        "bidders": 12,
+        "perEpoch": 50,
+        "commit": 78846,
+        "report": 77092,
+        "settle": 129032,
+        "rebalance": 347263,
+        "perTrade": 233325,
+        "vsSwap": 4.6
+      },
+      {
+        "bidders": 24,
+        "perEpoch": 1,
+        "commit": 78831,
+        "report": 76379,
+        "settle": 266246,
+        "rebalance": 599030,
+        "perTrade": 2777203,
+        "vsSwap": 54.6
+      },
+      {
+        "bidders": 24,
+        "perEpoch": 2,
+        "commit": 78837,
+        "report": 76379,
+        "settle": 213397,
+        "rebalance": 599030,
+        "perTrade": 1508297,
+        "vsSwap": 29.7
+      },
+      {
+        "bidders": 24,
+        "perEpoch": 10,
+        "commit": 78842,
+        "report": 76379,
+        "settle": 173004,
+        "rebalance": 599030,
+        "perTrade": 495058,
+        "vsSwap": 9.7
+      },
+      {
+        "bidders": 24,
+        "perEpoch": 50,
+        "commit": 78838,
+        "report": 76379,
+        "settle": 163149,
+        "rebalance": 599030,
+        "perTrade": 290629,
+        "vsSwap": 5.7
+      },
+      {
+        "bidders": 32,
+        "perEpoch": 1,
+        "commit": 78843,
+        "report": 76201,
+        "settle": 288950,
+        "rebalance": 766870,
+        "perTrade": 3573095,
+        "vsSwap": 70.3
+      },
+      {
+        "bidders": 32,
+        "perEpoch": 2,
+        "commit": 78837,
+        "report": 76201,
+        "settle": 244803,
+        "rebalance": 766870,
+        "perTrade": 1926291,
+        "vsSwap": 37.9
+      },
+      {
+        "bidders": 32,
+        "perEpoch": 10,
+        "commit": 78874,
+        "report": 76201,
+        "settle": 195750,
+        "rebalance": 766870,
+        "perTrade": 595154,
+        "vsSwap": 11.7
+      },
+      {
+        "bidders": 32,
+        "perEpoch": 50,
+        "commit": 78844,
+        "report": 76201,
+        "settle": 185895,
+        "rebalance": 766870,
+        "perTrade": 328845,
+        "vsSwap": 6.5
+      }
+    ],
+    "note": "Gas units. Each row is one epoch run on a fresh contract. Swap is the unprotected baseline."
+  }
+}

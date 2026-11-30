@@ -1,0 +1,13 @@
+{
+  "label": "eth12-rebalance",
+  "transactions": 30,
+  "gas": {
+    "mean": 221353,
+    "min": 221339,
+    "median": 221353,
+    "max": 221369
+  },
+  "events": {
+    "Rebalanced": 30
+  }
+}
